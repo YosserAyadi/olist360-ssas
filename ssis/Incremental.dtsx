@@ -1,0 +1,257 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/7/2026 6:27:54 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="RIDHA"
+  DTS:CreatorName="RIDHA\Ridha"
+  DTS:Description="Lot incrémental de commandes simulées (S2) déjà copié dans stg.*_brut par le listener"
+  DTS:DTSID="{378AA8F6-38CC-4A85-A201-000FFD0DE3C1}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Incremental"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{21A4C28B-3201-4A61-A65E-9AC662C2A115}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Olist360DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{00ECFDCA-F291-405F-B69B-E56D5F45F781}"
+      DTS:ObjectName="Olist360DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQL2025;Initial Catalog=Olist360DW;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Use Encryption for Data=Optional;Trust Server Certificate=True;Application Name=SSIS-Olist360;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Olist360_SSAS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{9A1125EC-C58F-4FD3-8D4B-B1709E5D5337}"
+      DTS:ObjectName="Olist360_SSAS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQL2025MD;Initial Catalog=Olist360;Provider=MSOLAP;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F164364F-7779-4B2C-B072-F1DB71E2CF18}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="batch_id">
+      <DTS:VariableValue
+        DTS:DataType="8">S2-TEST</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BCF5BB80-6DCE-4A76-AA9A-DB0DE865A293}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="fichier">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Charger les dimensions (SCD1, SCD2 Client)"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{A55FA96A-A517-46CD-80C2-79B55F99FC65}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Charger les dimensions (SCD1, SCD2 Client)"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.p_charger_dimensions '" + @[User::batch_id] + "'"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{00ECFDCA-F291-405F-B69B-E56D5F45F781}"
+          SQLTask:SqlStatementSource="EXEC etl.p_charger_dimensions 'S2-TEST'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Charger les faits (MERGE, membre -1)"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{990DF09F-0D21-4BA0-A17A-70E9A6DA6EFE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Charger les faits (MERGE, membre -1)"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.p_charger_faits '" + @[User::batch_id] + "'"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{00ECFDCA-F291-405F-B69B-E56D5F45F781}"
+          SQLTask:SqlStatementSource="EXEC etl.p_charger_faits 'S2-TEST'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Début du lot"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{E1782B75-375E-4677-8E0C-5D8F37E98A4A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Début du lot"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.p_debut_lot '" + @[User::batch_id] + "', 'S2_SIMULE', N'" + @[User::fichier] + "'"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{00ECFDCA-F291-405F-B69B-E56D5F45F781}"
+          SQLTask:SqlStatementSource="EXEC etl.p_debut_lot 'S2-TEST', 'S2_SIMULE', N''" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Fin du lot (contrôle de bouclage)"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{0059B83B-33AD-4BAB-B13F-3567EFBD6D54}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Fin du lot (contrôle de bouclage)"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.p_fin_lot '" + @[User::batch_id] + "'"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{00ECFDCA-F291-405F-B69B-E56D5F45F781}"
+          SQLTask:SqlStatementSource="EXEC etl.p_fin_lot 'S2-TEST'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Traiter le cube - partitions courantes"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Traitement MOLAP (Incremental) déclenché à la fin du lot ETL"
+      DTS:DTSID="{F6FA725A-D8CA-45F2-B991-6C4A434D9F05}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Traiter le cube - partitions courantes"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{9A1125EC-C58F-4FD3-8D4B-B1709E5D5337}"
+          SQLTask:SqlStatementSource="&lt;Batch xmlns=&quot;http://schemas.microsoft.com/analysisservices/2003/engine&quot; Transaction=&quot;true&quot;&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;DimensionID&gt;Temps&lt;/DimensionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessUpdate&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;DimensionID&gt;Produit&lt;/DimensionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessUpdate&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;DimensionID&gt;Vendeur&lt;/DimensionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessUpdate&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;DimensionID&gt;Géographie&lt;/DimensionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessUpdate&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;DimensionID&gt;Client&lt;/DimensionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessUpdate&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;DimensionID&gt;Paiement&lt;/DimensionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessUpdate&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;DimensionID&gt;Profil Livraison&lt;/DimensionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessUpdate&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;CubeID&gt;Olist360&lt;/CubeID&gt;&lt;MeasureGroupID&gt;Ventes&lt;/MeasureGroupID&gt;&lt;PartitionID&gt;Ventes_courante&lt;/PartitionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessFull&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;CubeID&gt;Olist360&lt;/CubeID&gt;&lt;MeasureGroupID&gt;Livraison&lt;/MeasureGroupID&gt;&lt;PartitionID&gt;Livraison_courante&lt;/PartitionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessFull&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;CubeID&gt;Olist360&lt;/CubeID&gt;&lt;MeasureGroupID&gt;Paiement&lt;/MeasureGroupID&gt;&lt;PartitionID&gt;Paiement_courante&lt;/PartitionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessFull&lt;/Type&gt;&lt;/Process&gt;&lt;/Batch&gt;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Valider (règles R1 à R7, rejets)"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{8B471560-ECB6-4160-A479-A5BA71FA5567}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Valider (règles R1 à R7, rejets)"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.p_valider '" + @[User::batch_id] + "'"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{00ECFDCA-F291-405F-B69B-E56D5F45F781}"
+          SQLTask:SqlStatementSource="EXEC etl.p_valider 'S2-TEST'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{23222AD2-0490-48D4-BEC8-26765111379F\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{23222AD2-0490-48D4-BEC8-26765111379F}"
+      DTS:From="Package\Valider (règles R1 à R7, rejets)"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{23222AD2-0490-48D4-BEC8-26765111379F}"
+      DTS:To="Package\Charger les dimensions (SCD1, SCD2 Client)" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{693D598D-332D-4AD0-8DBE-B1ADB6E0E805\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{693D598D-332D-4AD0-8DBE-B1ADB6E0E805}"
+      DTS:From="Package\Fin du lot (contrôle de bouclage)"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{693D598D-332D-4AD0-8DBE-B1ADB6E0E805}"
+      DTS:To="Package\Traiter le cube - partitions courantes" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{74BC3561-5ED2-42E1-B0AD-B8843252D779\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{74BC3561-5ED2-42E1-B0AD-B8843252D779}"
+      DTS:From="Package\Charger les faits (MERGE, membre -1)"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{74BC3561-5ED2-42E1-B0AD-B8843252D779}"
+      DTS:To="Package\Fin du lot (contrôle de bouclage)" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{C21DFE76-EF93-4D71-8D72-A4A6F2618315\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{C21DFE76-EF93-4D71-8D72-A4A6F2618315}"
+      DTS:From="Package\Charger les dimensions (SCD1, SCD2 Client)"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{C21DFE76-EF93-4D71-8D72-A4A6F2618315}"
+      DTS:To="Package\Charger les faits (MERGE, membre -1)" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{D9459EDA-A45D-430D-9451-47B8EA3DCCA2\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{D9459EDA-A45D-430D-9451-47B8EA3DCCA2}"
+      DTS:From="Package\Début du lot"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{D9459EDA-A45D-430D-9451-47B8EA3DCCA2}"
+      DTS:To="Package\Valider (règles R1 à R7, rejets)" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{AC753B2E-323B-481E-99F3-8AEECFDBCC17}"
+      DTS:EventID="4784238"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{EF91D7F0-3D18-4C9E-AED9-EE1B5F7746AD}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\Journaliser l'échec du lot"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:DTSID="{9BBACCFB-BA29-4F7E-98A3-973E6357A50F}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Journaliser l'échec du lot"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">"EXEC etl.p_echec_lot '" + @[User::batch_id] + "', N'" + REPLACE(LEFT(@[System::ErrorDescription], 3500), "'", "''") + "'"</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{00ECFDCA-F291-405F-B69B-E56D5F45F781}"
+              SQLTask:SqlStatementSource="EXEC etl.p_echec_lot 'S2-TEST', N''" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+</DTS:Executable>

@@ -1,0 +1,31 @@
+# Olist 360 (SSAS) — job Databricks : profilage puis médaillon bronze > silver > gold + export CSV pour SSIS
+# databricks bundle deploy -p olist  &&  databricks bundle run olist_ssas_historique -p olist
+bundle:
+  name: olist360_ssas
+
+targets:
+  dev:
+    default: true
+    workspace:
+      host: https://dbc-b59e5fd7-adc5.cloud.databricks.com
+
+resources:
+  jobs:
+    olist_ssas_historique:
+      name: "Olist 360 SSAS - historique S1 (profilage, bronze, silver, gold, export)"
+      max_concurrent_runs: 1
+      parameters:
+        - {name: catalog, default: olist360}
+        - {name: raw_path, default: /Volumes/olist360/bronze/raw}
+      tasks:
+        - task_key: t01_profilage
+          notebook_task: {notebook_path: ./notebooks/01_profilage.py}
+        - task_key: t02_bronze
+          depends_on: [{task_key: t01_profilage}]
+          notebook_task: {notebook_path: ./notebooks/02_bronze.py}
+        - task_key: t03_silver
+          depends_on: [{task_key: t02_bronze}]
+          notebook_task: {notebook_path: ./notebooks/03_silver.py}
+        - task_key: t04_gold_export
+          depends_on: [{task_key: t03_silver}]
+          notebook_task: {notebook_path: ./notebooks/04_gold_export.py}

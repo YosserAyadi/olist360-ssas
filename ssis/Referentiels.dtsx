@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/7/2026 6:27:55 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="RIDHA"
+  DTS:CreatorName="RIDHA\Ridha"
+  DTS:Description="Recalcul des montants EUR (S3) et des précipitations / profils de livraison (S4) après rafraîchissement des API"
+  DTS:DTSID="{F9840079-3617-40CC-80EC-42B8980E2B34}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Referentiels"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{87EBBE96-1D4E-4EE4-8DF6-C894F887B868}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Olist360DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{DBA466D7-F609-4F60-A250-89BCEB798432}"
+      DTS:ObjectName="Olist360DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQL2025;Initial Catalog=Olist360DW;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Use Encryption for Data=Optional;Trust Server Certificate=True;Application Name=SSIS-Olist360;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Olist360_SSAS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{5045849E-8BCC-481E-8285-22763846639E}"
+      DTS:ObjectName="Olist360_SSAS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQL2025MD;Initial Catalog=Olist360;Provider=MSOLAP;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{791DECA6-C895-41B1-9430-D7F90762E2E8}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="batch_id">
+      <DTS:VariableValue
+        DTS:DataType="8">REF</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Actualiser EUR et météo dans les faits"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{2BC2AFF2-D076-4CA5-9098-E1ECC3E8ABED}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Actualiser EUR et météo dans les faits"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.p_actualiser_referentiels"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{DBA466D7-F609-4F60-A250-89BCEB798432}"
+          SQLTask:SqlStatementSource="EXEC etl.p_actualiser_referentiels" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Traiter le cube - partitions courantes"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Traitement MOLAP (Incremental) déclenché à la fin du lot ETL"
+      DTS:DTSID="{00D1956F-F31B-4429-8EE7-B1BE3CAF6D1B}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Traiter le cube - partitions courantes"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5045849E-8BCC-481E-8285-22763846639E}"
+          SQLTask:SqlStatementSource="&lt;Batch xmlns=&quot;http://schemas.microsoft.com/analysisservices/2003/engine&quot; Transaction=&quot;true&quot;&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;DimensionID&gt;Temps&lt;/DimensionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessUpdate&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;DimensionID&gt;Produit&lt;/DimensionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessUpdate&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;DimensionID&gt;Vendeur&lt;/DimensionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessUpdate&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;DimensionID&gt;Géographie&lt;/DimensionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessUpdate&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;DimensionID&gt;Client&lt;/DimensionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessUpdate&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;DimensionID&gt;Paiement&lt;/DimensionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessUpdate&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;DimensionID&gt;Profil Livraison&lt;/DimensionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessUpdate&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;CubeID&gt;Olist360&lt;/CubeID&gt;&lt;MeasureGroupID&gt;Ventes&lt;/MeasureGroupID&gt;&lt;PartitionID&gt;Ventes_courante&lt;/PartitionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessFull&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;CubeID&gt;Olist360&lt;/CubeID&gt;&lt;MeasureGroupID&gt;Livraison&lt;/MeasureGroupID&gt;&lt;PartitionID&gt;Livraison_courante&lt;/PartitionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessFull&lt;/Type&gt;&lt;/Process&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;CubeID&gt;Olist360&lt;/CubeID&gt;&lt;MeasureGroupID&gt;Paiement&lt;/MeasureGroupID&gt;&lt;PartitionID&gt;Paiement_courante&lt;/PartitionID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessFull&lt;/Type&gt;&lt;/Process&gt;&lt;/Batch&gt;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{204E4B85-D102-447F-BCB0-17981272852E\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{204E4B85-D102-447F-BCB0-17981272852E}"
+      DTS:From="Package\Actualiser EUR et météo dans les faits"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{204E4B85-D102-447F-BCB0-17981272852E}"
+      DTS:To="Package\Traiter le cube - partitions courantes" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

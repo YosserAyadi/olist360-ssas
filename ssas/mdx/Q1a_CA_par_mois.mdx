@@ -1,0 +1,2 @@
+﻿SELECT {[Measures].[CA], [Measures].[CA EUR], [Measures].[Nb articles]} ON 0,
+     NON EMPTY [Temps].[Calendrier].[Mois].MEMBERS ON 1 FROM [Olist360] WHERE [Temps].[Année].&[2017] : [Temps].[Année].&[2018]

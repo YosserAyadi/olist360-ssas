@@ -1,0 +1,388 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/7/2026 6:27:53 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="RIDHA"
+  DTS:CreatorName="RIDHA\Ridha"
+  DTS:Description="Chargement initial de l'historique Olist (export Gold Databricks) : staging → validation R1-R7 → dimensions → faits"
+  DTS:DTSID="{D6FFB168-E40E-47A5-8E77-FE6AB4B206E6}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Chargement_initial"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{5CE8A92D-D0D6-46CC-BE98-3EA7CC3BE604}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Olist360DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{BB9DF905-4BA0-4267-B96F-3924FB605E16}"
+      DTS:ObjectName="Olist360DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQL2025;Initial Catalog=Olist360DW;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Use Encryption for Data=Optional;Trust Server Certificate=True;Application Name=SSIS-Olist360;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{AED02002-1D5F-4AB7-BDBD-ED7598C91961}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="batch_id">
+      <DTS:VariableValue
+        DTS:DataType="8">S1-INITIAL</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1FF8A119-7162-4444-8A0A-776B4EBE4AE7}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="dossier_export">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\dev\olist360-ssas\data\export</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Charger les dimensions (SCD1, SCD2 Client)"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{AFFBCAB8-66F3-4D0C-AD3C-1165B1F1C735}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Charger les dimensions (SCD1, SCD2 Client)"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.p_charger_dimensions '" + @[User::batch_id] + "'"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{BB9DF905-4BA0-4267-B96F-3924FB605E16}"
+          SQLTask:SqlStatementSource="EXEC etl.p_charger_dimensions 'S1-INITIAL'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Charger les faits (MERGE, membre -1)"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{90168CC3-0BFD-478F-B45D-AFE6CF5A61D5}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Charger les faits (MERGE, membre -1)"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.p_charger_faits '" + @[User::batch_id] + "'"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{BB9DF905-4BA0-4267-B96F-3924FB605E16}"
+          SQLTask:SqlStatementSource="EXEC etl.p_charger_faits 'S1-INITIAL'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Copier dans le staging du lot"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{3AE1B325-B267-4E91-9B38-E5BB265682CB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Copier dans le staging du lot"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.p_importer_s1 '" + @[User::batch_id] + "'"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{BB9DF905-4BA0-4267-B96F-3924FB605E16}"
+          SQLTask:SqlStatementSource="EXEC etl.p_importer_s1 'S1-INITIAL'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Début du lot"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{D99D28F9-80DA-4EFE-9969-CC6BD238EE3A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Début du lot"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.p_debut_lot '" + @[User::batch_id] + "', 'S1_OLIST', N'" + @[User::dossier_export] + "'"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{BB9DF905-4BA0-4267-B96F-3924FB605E16}"
+          SQLTask:SqlStatementSource="EXEC etl.p_debut_lot 'S1-INITIAL', 'S1_OLIST', N'C:\dev\olist360-ssas\data\export'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extraction S1 - BULK INSERT des CSV Gold"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:DTSID="{C7974908-435F-4220-81A4-AA178B7A3019}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extraction S1 - BULK INSERT des CSV Gold">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Extraction S1 - BULK INSERT des CSV Gold\Charger le fichier avis"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:DTSID="{08AB2A27-D097-4D01-9567-631F025179E8}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Charger le fichier avis"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="2">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">"BULK INSERT stg.import_avis FROM '" + @[User::dossier_export] + "\\avis.csv' WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', FIELDQUOTE = '\"', ROWTERMINATOR = '0x0a', TABLOCK)"</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{BB9DF905-4BA0-4267-B96F-3924FB605E16}"
+              SQLTask:SqlStatementSource="BULK INSERT stg.import_avis FROM 'C:\dev\olist360-ssas\data\export\avis.csv' WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', FIELDQUOTE = '&quot;', ROWTERMINATOR = '0x0a', TABLOCK)" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Extraction S1 - BULK INSERT des CSV Gold\Charger le fichier geo"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:DTSID="{EB909ED6-B30E-4F0A-9CD6-C8CC447F00EE}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Charger le fichier geo"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="3">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">"BULK INSERT stg.import_geo FROM '" + @[User::dossier_export] + "\\geo.csv' WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', FIELDQUOTE = '\"', ROWTERMINATOR = '0x0a', TABLOCK)"</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{BB9DF905-4BA0-4267-B96F-3924FB605E16}"
+              SQLTask:SqlStatementSource="BULK INSERT stg.import_geo FROM 'C:\dev\olist360-ssas\data\export\geo.csv' WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', FIELDQUOTE = '&quot;', ROWTERMINATOR = '0x0a', TABLOCK)" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Extraction S1 - BULK INSERT des CSV Gold\Charger le fichier lignes"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:DTSID="{866EE7A7-54A6-469C-89EB-668CEBF9341D}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Charger le fichier lignes"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">"BULK INSERT stg.import_lignes FROM '" + @[User::dossier_export] + "\\lignes.csv' WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', FIELDQUOTE = '\"', ROWTERMINATOR = '0x0a', TABLOCK)"</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{BB9DF905-4BA0-4267-B96F-3924FB605E16}"
+              SQLTask:SqlStatementSource="BULK INSERT stg.import_lignes FROM 'C:\dev\olist360-ssas\data\export\lignes.csv' WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', FIELDQUOTE = '&quot;', ROWTERMINATOR = '0x0a', TABLOCK)" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Extraction S1 - BULK INSERT des CSV Gold\Charger le fichier paiements"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:DTSID="{6AF41C29-3658-4000-B232-3F3FA5498D6E}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Charger le fichier paiements"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">"BULK INSERT stg.import_paiements FROM '" + @[User::dossier_export] + "\\paiements.csv' WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', FIELDQUOTE = '\"', ROWTERMINATOR = '0x0a', TABLOCK)"</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{BB9DF905-4BA0-4267-B96F-3924FB605E16}"
+              SQLTask:SqlStatementSource="BULK INSERT stg.import_paiements FROM 'C:\dev\olist360-ssas\data\export\paiements.csv' WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', FIELDQUOTE = '&quot;', ROWTERMINATOR = '0x0a', TABLOCK)" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Extraction S1 - BULK INSERT des CSV Gold\Vider la zone d'atterrissage"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:DTSID="{6EDCBD65-D311-4CB6-8E24-CE699D230669}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Vider la zone d'atterrissage"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">"TRUNCATE TABLE stg.import_lignes; TRUNCATE TABLE stg.import_paiements; TRUNCATE TABLE stg.import_avis; TRUNCATE TABLE stg.import_geo;"</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{BB9DF905-4BA0-4267-B96F-3924FB605E16}"
+              SQLTask:SqlStatementSource="TRUNCATE TABLE stg.import_lignes; TRUNCATE TABLE stg.import_paiements; TRUNCATE TABLE stg.import_avis; TRUNCATE TABLE stg.import_geo;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Extraction S1 - BULK INSERT des CSV Gold.PrecedenceConstraints[{37F717E4-C1B0-40ED-AE97-D8BD6C036A28\}]"
+          DTS:CreationName=""
+          DTS:DTSID="{37F717E4-C1B0-40ED-AE97-D8BD6C036A28}"
+          DTS:From="Package\Extraction S1 - BULK INSERT des CSV Gold\Vider la zone d'atterrissage"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="{37F717E4-C1B0-40ED-AE97-D8BD6C036A28}"
+          DTS:To="Package\Extraction S1 - BULK INSERT des CSV Gold\Charger le fichier lignes" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Extraction S1 - BULK INSERT des CSV Gold.PrecedenceConstraints[{67F4BBAA-6E27-438A-8359-B5AA7C56DE6D\}]"
+          DTS:CreationName=""
+          DTS:DTSID="{67F4BBAA-6E27-438A-8359-B5AA7C56DE6D}"
+          DTS:From="Package\Extraction S1 - BULK INSERT des CSV Gold\Vider la zone d'atterrissage"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="{67F4BBAA-6E27-438A-8359-B5AA7C56DE6D}"
+          DTS:To="Package\Extraction S1 - BULK INSERT des CSV Gold\Charger le fichier paiements" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Extraction S1 - BULK INSERT des CSV Gold.PrecedenceConstraints[{82BEF7B3-8CC0-44CD-94F8-D60BE39C7812\}]"
+          DTS:CreationName=""
+          DTS:DTSID="{82BEF7B3-8CC0-44CD-94F8-D60BE39C7812}"
+          DTS:From="Package\Extraction S1 - BULK INSERT des CSV Gold\Vider la zone d'atterrissage"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="{82BEF7B3-8CC0-44CD-94F8-D60BE39C7812}"
+          DTS:To="Package\Extraction S1 - BULK INSERT des CSV Gold\Charger le fichier geo" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Extraction S1 - BULK INSERT des CSV Gold.PrecedenceConstraints[{92AF8BFD-FC31-4E95-8652-3DE5EB1EB2D8\}]"
+          DTS:CreationName=""
+          DTS:DTSID="{92AF8BFD-FC31-4E95-8652-3DE5EB1EB2D8}"
+          DTS:From="Package\Extraction S1 - BULK INSERT des CSV Gold\Vider la zone d'atterrissage"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="{92AF8BFD-FC31-4E95-8652-3DE5EB1EB2D8}"
+          DTS:To="Package\Extraction S1 - BULK INSERT des CSV Gold\Charger le fichier avis" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Fin du lot (contrôle de bouclage)"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{DA58FB98-BBD7-4EF5-86D5-B5A39FC4B8AE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Fin du lot (contrôle de bouclage)"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.p_fin_lot '" + @[User::batch_id] + "'"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{BB9DF905-4BA0-4267-B96F-3924FB605E16}"
+          SQLTask:SqlStatementSource="EXEC etl.p_fin_lot 'S1-INITIAL'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Valider (règles R1 à R7, rejets)"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{98556BD5-2F94-42D6-8B33-496C58ADE444}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Valider (règles R1 à R7, rejets)"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.p_valider '" + @[User::batch_id] + "'"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{BB9DF905-4BA0-4267-B96F-3924FB605E16}"
+          SQLTask:SqlStatementSource="EXEC etl.p_valider 'S1-INITIAL'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{09F789A5-E12C-42A7-83EF-81DE411A9366\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{09F789A5-E12C-42A7-83EF-81DE411A9366}"
+      DTS:From="Package\Extraction S1 - BULK INSERT des CSV Gold"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{09F789A5-E12C-42A7-83EF-81DE411A9366}"
+      DTS:To="Package\Copier dans le staging du lot" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{247DA269-03C4-462E-B96E-9083F3869725\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{247DA269-03C4-462E-B96E-9083F3869725}"
+      DTS:From="Package\Charger les faits (MERGE, membre -1)"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{247DA269-03C4-462E-B96E-9083F3869725}"
+      DTS:To="Package\Fin du lot (contrôle de bouclage)" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{3F2E9068-1F74-4D10-B9CA-5F04B22D9ACD\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{3F2E9068-1F74-4D10-B9CA-5F04B22D9ACD}"
+      DTS:From="Package\Valider (règles R1 à R7, rejets)"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{3F2E9068-1F74-4D10-B9CA-5F04B22D9ACD}"
+      DTS:To="Package\Charger les dimensions (SCD1, SCD2 Client)" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{4BA8DFEA-4055-48AE-B8CD-200844E230BD\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{4BA8DFEA-4055-48AE-B8CD-200844E230BD}"
+      DTS:From="Package\Charger les dimensions (SCD1, SCD2 Client)"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{4BA8DFEA-4055-48AE-B8CD-200844E230BD}"
+      DTS:To="Package\Charger les faits (MERGE, membre -1)" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{8B359CE8-637F-4DAF-8558-A9D46F006BF8\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{8B359CE8-637F-4DAF-8558-A9D46F006BF8}"
+      DTS:From="Package\Début du lot"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{8B359CE8-637F-4DAF-8558-A9D46F006BF8}"
+      DTS:To="Package\Extraction S1 - BULK INSERT des CSV Gold" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{F435BAE2-ADB2-4884-8E0C-6B2E606E6C84\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{F435BAE2-ADB2-4884-8E0C-6B2E606E6C84}"
+      DTS:From="Package\Copier dans le staging du lot"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{F435BAE2-ADB2-4884-8E0C-6B2E606E6C84}"
+      DTS:To="Package\Valider (règles R1 à R7, rejets)" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{9C950DA6-A4CC-40B8-B4C0-1A0E2EEBDE8B}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{E37DE7CC-489E-4839-A80F-A5673AD8595E}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\Journaliser l'échec du lot"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:DTSID="{1E841AE5-6E96-4156-A65E-6077246B24D4}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Journaliser l'échec du lot"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">"EXEC etl.p_echec_lot '" + @[User::batch_id] + "', N'" + REPLACE(LEFT(@[System::ErrorDescription], 3500), "'", "''") + "'"</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{BB9DF905-4BA0-4267-B96F-3924FB605E16}"
+              SQLTask:SqlStatementSource="EXEC etl.p_echec_lot 'S1-INITIAL', N''" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+</DTS:Executable>

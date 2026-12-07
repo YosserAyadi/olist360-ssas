@@ -1,0 +1,13 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byConnection": {
+      "connectionString": "Provider=MSOLAP;Data Source=localhost\\SQL2025MD;Initial Catalog=Olist360;Cube=Olist360",
+      "pbiServiceModelId": null,
+      "pbiModelVirtualServerName": "sobe_wowvirtualserver",
+      "pbiModelDatabaseName": null,
+      "name": "EntityDataSource",
+      "connectionType": "analysisServicesDatabaseLive"
+    }
+  }
+}

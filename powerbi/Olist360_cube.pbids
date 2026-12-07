@@ -1,0 +1,15 @@
+{
+ "version": "0.1",
+ "connections": [
+  {
+   "details": {
+    "protocol": "analysis-services",
+    "address": {
+     "server": "localhost\\SQL2025MD",
+     "database": "Olist360"
+    }
+   },
+   "options": {}
+  }
+ ]
+}

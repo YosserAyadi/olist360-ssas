@@ -1,0 +1,9 @@
+data/raw/
+data/export/
+landing/
+archive/
+error/
+__pycache__/
+docs/*.log
+databricks/.databricks/
+powerbi/*.Report/.pbi/

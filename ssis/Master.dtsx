@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/7/2026 6:27:56 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="RIDHA"
+  DTS:CreatorName="RIDHA\Ridha"
+  DTS:Description="Orchestration : chargement initial complet puis traitement complet du cube MOLAP"
+  DTS:DTSID="{216974E0-D119-407A-9AFB-5BC95F951FA0}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Master"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{5FC3F49C-76BF-4196-99FF-C265222862E8}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Olist360DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{FE93DDBB-9720-4A95-9900-193580059628}"
+      DTS:ObjectName="Olist360DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQL2025;Initial Catalog=Olist360DW;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Use Encryption for Data=Optional;Trust Server Certificate=True;Application Name=SSIS-Olist360;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Olist360_SSAS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{09ACD27E-773A-43AD-B080-295D1FDDE48C}"
+      DTS:ObjectName="Olist360_SSAS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQL2025MD;Initial Catalog=Olist360;Provider=MSOLAP;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Paquet Chargement_initial]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{C082E024-3960-4342-A20B-793900BAB43E}"
+      DTS:ObjectName="Paquet Chargement_initial">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="C:\dev\olist360-ssas\ssis\Chargement_initial.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BE88CCF1-2474-414D-B545-BA46FC505C8D}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="batch_id">
+      <DTS:VariableValue
+        DTS:DataType="8">S1-INITIAL</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Exécuter Chargement_initial"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{FFBB8385-501B-4AFA-9C0A-38BD138DE1C1}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Exécuter Chargement_initial"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <Connection>{C082E024-3960-4342-A20B-793900BAB43E}</Connection>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Traiter le cube - complet"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Traitement MOLAP (Complet) déclenché à la fin du lot ETL"
+      DTS:DTSID="{07053EFC-2D97-4E06-94DC-0E8DE3B7628E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Traiter le cube - complet"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{09ACD27E-773A-43AD-B080-295D1FDDE48C}"
+          SQLTask:SqlStatementSource="&lt;Batch xmlns=&quot;http://schemas.microsoft.com/analysisservices/2003/engine&quot;&gt;&lt;Process&gt;&lt;Object&gt;&lt;DatabaseID&gt;Olist360&lt;/DatabaseID&gt;&lt;/Object&gt;&lt;Type&gt;ProcessFull&lt;/Type&gt;&lt;/Process&gt;&lt;/Batch&gt;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{CBBD3176-FE36-43B3-A064-E5E63EB7D27A\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{CBBD3176-FE36-43B3-A064-E5E63EB7D27A}"
+      DTS:From="Package\Exécuter Chargement_initial"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{CBBD3176-FE36-43B3-A064-E5E63EB7D27A}"
+      DTS:To="Package\Traiter le cube - complet" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

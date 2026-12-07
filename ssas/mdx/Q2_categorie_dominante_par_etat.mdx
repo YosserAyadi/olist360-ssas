@@ -1,0 +1,6 @@
+﻿WITH MEMBER [Measures].[Part du CA de l'État] AS
+       [Measures].[CA] / ([Measures].[CA], [Produit].[Catégorie].[All]), FORMAT_STRING = 'Percent'
+     SELECT {[Measures].[CA], [Measures].[Part du CA de l'État]} ON 0,
+     GENERATE([Géographie].[État].[État].MEMBERS,
+              TOPCOUNT([Géographie].[État].CURRENTMEMBER * [Produit].[Catégorie].[Catégorie].MEMBERS, 1, [Measures].[CA])) ON 1
+     FROM [Olist360]

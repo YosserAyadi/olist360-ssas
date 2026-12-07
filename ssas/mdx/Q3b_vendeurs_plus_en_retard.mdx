@@ -1,0 +1,3 @@
+﻿SELECT {[Measures].[Nb livraisons], [Measures].[Délai moyen (j)], [Measures].[Taux de retard]} ON 0,
+     TOPCOUNT(FILTER([Vendeur].[Vendeur].[Vendeur].MEMBERS, [Measures].[Nb livraisons] >= 100), 10, [Measures].[Taux de retard]) ON 1
+     FROM [Olist360]

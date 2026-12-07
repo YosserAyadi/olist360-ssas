@@ -1,0 +1,2 @@
+﻿SELECT {[Measures].[Nb livraisons], [Measures].[Pluie moyenne (mm)], [Measures].[Taux de retard], [Measures].[Retard moyen (j)], [Measures].[Délai moyen (j)]} ON 0,
+     NON EMPTY [Profil Livraison].[Tranche de pluie].[Tranche de pluie].MEMBERS ON 1 FROM [Olist360]

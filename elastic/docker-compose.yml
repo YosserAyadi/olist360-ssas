@@ -1,0 +1,34 @@
+# Olist 360 — chemin temps réel : Elasticsearch (index orienté document) + Kibana (tableau de bord Q8)
+# Licence Basic (gratuite), un seul nœud, sécurité désactivée : usage local de démonstration uniquement.
+# docker compose -f elastic/docker-compose.yml up -d     → Kibana : http://localhost:5601
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.3
+    container_name: olist-es
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - xpack.license.self_generated.type=basic
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports: ["9200:9200"]
+    volumes: [esdata:/usr/share/elasticsearch/data]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200/_cluster/health | grep -qE '\"status\":\"(green|yellow)\"'"]
+      interval: 10s
+      retries: 30
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.15.3
+    container_name: olist-kibana
+    restart: unless-stopped
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - I18N_LOCALE=fr-FR
+      - TELEMETRY_OPTIN=false
+      - TELEMETRY_ALLOWCHANGINGOPTINSTATUS=false
+      - XPACK_SECURITY_SHOWINSECURECLUSTERWARNING=false
+    ports: ["5601:5601"]
+    depends_on:
+      elasticsearch: {condition: service_healthy}
+volumes:
+  esdata:

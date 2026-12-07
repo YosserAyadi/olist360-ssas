@@ -1,0 +1,2 @@
+﻿SELECT {[Measures].[CA], [Measures].[Nb articles], [Measures].[Taux de retard], [Measures].[Retard moyen (j)], [Measures].[Note moyenne]} ON 0,
+     TOPCOUNT([Vendeur].[Vendeur].[Vendeur].MEMBERS, 10, [Measures].[CA]) ON 1 FROM [Olist360]

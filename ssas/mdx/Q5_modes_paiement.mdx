@@ -1,0 +1,3 @@
+﻿WITH MEMBER [Measures].[Part de la valeur] AS [Measures].[Valeur payée] / ([Measures].[Valeur payée], [Paiement].[Type de paiement].[All]), FORMAT_STRING = 'Percent'
+     SELECT {[Measures].[Nb paiements], [Measures].[Valeur payée], [Measures].[Part de la valeur], [Measures].[Échéances moyennes]} ON 0,
+     NON EMPTY ORDER([Paiement].[Type de paiement].[Type de paiement].MEMBERS, [Measures].[Valeur payée], BDESC) ON 1 FROM [Olist360]

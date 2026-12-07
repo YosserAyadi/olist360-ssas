@@ -1,0 +1,2 @@
+﻿SELECT {[Measures].[Nb livraisons], [Measures].[Délai moyen (j)], [Measures].[Retard moyen (j)], [Measures].[Taux de retard]} ON 0,
+     NON EMPTY ORDER([Géographie].[État].[État].MEMBERS, [Measures].[Taux de retard], BDESC) ON 1 FROM [Olist360]

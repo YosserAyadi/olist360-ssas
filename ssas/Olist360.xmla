@@ -1,0 +1,1778 @@
+﻿<Create xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ObjectDefinition>
+    <Database xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500">
+      <ID>Olist360</ID>
+      <Name>Olist360</Name>
+      <ddl200:CompatibilityLevel>1100</ddl200:CompatibilityLevel>
+      <Language>1036</Language>
+      <Collation>Latin1_General_CI_AS</Collation>
+      <Dimensions>
+        <Dimension>
+          <ID>Temps</ID>
+          <Name>Temps</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>Olist360DSV</DataSourceViewID>
+          </Source>
+          <Type>Time</Type>
+          <Attributes>
+            <Attribute>
+              <ID>Jour</ID>
+              <Name>Jour</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Temps</TableID>
+                    <ColumnID>date_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>10</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>cube_v_Temps</TableID>
+                  <ColumnID>lib_jour</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Mois</AttributeID>
+                  <Name>Mois</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+            <Attribute>
+              <ID>Mois</ID>
+              <Name>Mois</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Temps</TableID>
+                    <ColumnID>cle_mois</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>20</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>cube_v_Temps</TableID>
+                  <ColumnID>lib_mois</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Trimestre</AttributeID>
+                  <Name>Trimestre</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+            <Attribute>
+              <ID>Trimestre</ID>
+              <Name>Trimestre</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Temps</TableID>
+                    <ColumnID>cle_trimestre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>10</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>cube_v_Temps</TableID>
+                  <ColumnID>lib_trimestre</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Année</AttributeID>
+                  <Name>Année</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+            <Attribute>
+              <ID>Année</ID>
+              <Name>Année</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Temps</TableID>
+                    <ColumnID>annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>4</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>cube_v_Temps</TableID>
+                  <ColumnID>lib_annee</ColumnID>
+                </Source>
+              </NameColumn>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <ID>Calendrier</ID>
+              <Name>Calendrier</Name>
+              <Levels>
+                <Level>
+                  <ID>Année</ID>
+                  <Name>Année</Name>
+                  <SourceAttributeID>Année</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Trimestre</ID>
+                  <Name>Trimestre</Name>
+                  <SourceAttributeID>Trimestre</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Mois</ID>
+                  <Name>Mois</Name>
+                  <SourceAttributeID>Mois</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Jour</ID>
+                  <Name>Jour</Name>
+                  <SourceAttributeID>Jour</SourceAttributeID>
+                </Level>
+              </Levels>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <ID>Produit</ID>
+          <Name>Produit</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>Olist360DSV</DataSourceViewID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>Produit</ID>
+              <Name>Produit</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Produit</TableID>
+                    <ColumnID>produit_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>64</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>cube_v_Produit</TableID>
+                  <ColumnID>product_id</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Catégorie</AttributeID>
+                  <Name>Catégorie</Name>
+                </AttributeRelationship>
+                <AttributeRelationship>
+                  <AttributeID>Catégorie EN</AttributeID>
+                  <Name>Catégorie EN</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>Catégorie</ID>
+              <Name>Catégorie</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Produit</TableID>
+                    <ColumnID>categorie</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>Catégorie EN</ID>
+              <Name>Catégorie EN</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Produit</TableID>
+                    <ColumnID>categorie_en</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <ID>Catégories</ID>
+              <Name>Catégories</Name>
+              <Levels>
+                <Level>
+                  <ID>Catégorie</ID>
+                  <Name>Catégorie</Name>
+                  <SourceAttributeID>Catégorie</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Produit</ID>
+                  <Name>Produit</Name>
+                  <SourceAttributeID>Produit</SourceAttributeID>
+                </Level>
+              </Levels>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <ID>Vendeur</ID>
+          <Name>Vendeur</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>Olist360DSV</DataSourceViewID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>Vendeur</ID>
+              <Name>Vendeur</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Vendeur</TableID>
+                    <ColumnID>vendeur_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>64</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>cube_v_Vendeur</TableID>
+                  <ColumnID>seller_id</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Ville vendeur</AttributeID>
+                  <Name>Ville vendeur</Name>
+                </AttributeRelationship>
+                <AttributeRelationship>
+                  <AttributeID>État vendeur</AttributeID>
+                  <Name>État vendeur</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>Ville vendeur</ID>
+              <Name>Ville vendeur</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Vendeur</TableID>
+                    <ColumnID>ville</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>État vendeur</ID>
+              <Name>État vendeur</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>2</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Vendeur</TableID>
+                    <ColumnID>etat</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension>
+          <ID>Géographie</ID>
+          <Name>Géographie</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>Olist360DSV</DataSourceViewID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>Ville</ID>
+              <Name>Ville</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Geographie</TableID>
+                    <ColumnID>geo_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>105</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>cube_v_Geographie</TableID>
+                  <ColumnID>lib_ville</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>État</AttributeID>
+                  <Name>État</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>État</ID>
+              <Name>État</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>2</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Geographie</TableID>
+                    <ColumnID>etat</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>40</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>cube_v_Geographie</TableID>
+                  <ColumnID>nom_etat</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Région</AttributeID>
+                  <Name>Région</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>Région</ID>
+              <Name>Région</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Geographie</TableID>
+                    <ColumnID>region</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <ID>Région - État - Ville</ID>
+              <Name>Région - État - Ville</Name>
+              <Levels>
+                <Level>
+                  <ID>Région</ID>
+                  <Name>Région</Name>
+                  <SourceAttributeID>Région</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>État</ID>
+                  <Name>État</Name>
+                  <SourceAttributeID>État</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Ville</ID>
+                  <Name>Ville</Name>
+                  <SourceAttributeID>Ville</SourceAttributeID>
+                </Level>
+              </Levels>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <ID>Client</ID>
+          <Name>Client</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>Olist360DSV</DataSourceViewID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>Client</ID>
+              <Name>Client</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Client</TableID>
+                    <ColumnID>client_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>64</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>cube_v_Client</TableID>
+                  <ColumnID>customer_unique_id</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Ville client</AttributeID>
+                  <Name>Ville client</Name>
+                </AttributeRelationship>
+                <AttributeRelationship>
+                  <AttributeID>État client</AttributeID>
+                  <Name>État client</Name>
+                </AttributeRelationship>
+                <AttributeRelationship>
+                  <AttributeID>Version</AttributeID>
+                  <Name>Version</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>Ville client</ID>
+              <Name>Ville client</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Client</TableID>
+                    <ColumnID>ville</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>État client</ID>
+              <Name>État client</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>2</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Client</TableID>
+                    <ColumnID>etat</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>Version</ID>
+              <Name>Version</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>18</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Client</TableID>
+                    <ColumnID>version</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension>
+          <ID>Paiement</ID>
+          <Name>Paiement</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>Olist360DSV</DataSourceViewID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>Type de paiement</ID>
+              <Name>Type de paiement</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Paiement</TableID>
+                    <ColumnID>paiement_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>40</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>cube_v_Paiement</TableID>
+                  <ColumnID>lib_paiement</ColumnID>
+                </Source>
+              </NameColumn>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension>
+          <ID>Profil Livraison</ID>
+          <Name>Profil Livraison</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>Olist360DSV</DataSourceViewID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>Profil</ID>
+              <Name>Profil</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Profil_Livraison</TableID>
+                    <ColumnID>profil_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Tranche de retard</AttributeID>
+                  <Name>Tranche de retard</Name>
+                </AttributeRelationship>
+                <AttributeRelationship>
+                  <AttributeID>Tranche de pluie</AttributeID>
+                  <Name>Tranche de pluie</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+              <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+            </Attribute>
+            <Attribute>
+              <ID>Tranche de retard</ID>
+              <Name>Tranche de retard</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Profil_Livraison</TableID>
+                    <ColumnID>ordre_retard</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>30</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>cube_v_Profil_Livraison</TableID>
+                  <ColumnID>tranche_retard</ColumnID>
+                </Source>
+              </NameColumn>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+            <Attribute>
+              <ID>Tranche de pluie</ID>
+              <Name>Tranche de pluie</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>cube_v_Profil_Livraison</TableID>
+                    <ColumnID>ordre_pluie</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>30</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>cube_v_Profil_Livraison</TableID>
+                  <ColumnID>tranche_pluie</ColumnID>
+                </Source>
+              </NameColumn>
+              <OrderBy>Key</OrderBy>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Cubes>
+        <Cube>
+          <ID>Olist360</ID>
+          <Name>Olist360</Name>
+          <Language>1036</Language>
+          <Dimensions>
+            <Dimension>
+              <ID>Temps</ID>
+              <Name>Temps</Name>
+              <DimensionID>Temps</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Jour</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Mois</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Trimestre</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Année</AttributeID>
+                </Attribute>
+              </Attributes>
+              <Hierarchies>
+                <Hierarchy>
+                  <HierarchyID>Calendrier</HierarchyID>
+                </Hierarchy>
+              </Hierarchies>
+            </Dimension>
+            <Dimension>
+              <ID>Produit</ID>
+              <Name>Produit</Name>
+              <DimensionID>Produit</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Produit</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Catégorie</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Catégorie EN</AttributeID>
+                </Attribute>
+              </Attributes>
+              <Hierarchies>
+                <Hierarchy>
+                  <HierarchyID>Catégories</HierarchyID>
+                </Hierarchy>
+              </Hierarchies>
+            </Dimension>
+            <Dimension>
+              <ID>Vendeur</ID>
+              <Name>Vendeur</Name>
+              <DimensionID>Vendeur</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Vendeur</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Ville vendeur</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>État vendeur</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <ID>Géographie</ID>
+              <Name>Géographie</Name>
+              <DimensionID>Géographie</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Ville</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>État</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Région</AttributeID>
+                </Attribute>
+              </Attributes>
+              <Hierarchies>
+                <Hierarchy>
+                  <HierarchyID>Région - État - Ville</HierarchyID>
+                </Hierarchy>
+              </Hierarchies>
+            </Dimension>
+            <Dimension>
+              <ID>Client</ID>
+              <Name>Client</Name>
+              <DimensionID>Client</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Client</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Ville client</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>État client</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Version</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <ID>Paiement</ID>
+              <Name>Paiement</Name>
+              <DimensionID>Paiement</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Type de paiement</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <ID>Profil Livraison</ID>
+              <Name>Profil Livraison</Name>
+              <DimensionID>Profil Livraison</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Profil</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Tranche de retard</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Tranche de pluie</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+          </Dimensions>
+          <MeasureGroups>
+            <MeasureGroup>
+              <ID>Ventes</ID>
+              <Name>Ventes</Name>
+              <Measures>
+                <Measure>
+                  <ID>CA</ID>
+                  <Name>CA</Name>
+                  <Source>
+                    <DataType>Double</DataType>
+                    <NullProcessing>ZeroOrBlank</NullProcessing>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>cube_v_F_Ventes</TableID>
+                      <ColumnID>ca</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0.00</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Frais de port</ID>
+                  <Name>Frais de port</Name>
+                  <Source>
+                    <DataType>Double</DataType>
+                    <NullProcessing>ZeroOrBlank</NullProcessing>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>cube_v_F_Ventes</TableID>
+                      <ColumnID>frais_port</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0.00</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>CA EUR</ID>
+                  <Name>CA EUR</Name>
+                  <Source>
+                    <DataType>Double</DataType>
+                    <NullProcessing>ZeroOrBlank</NullProcessing>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>cube_v_F_Ventes</TableID>
+                      <ColumnID>ca_eur</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0.00</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Nb articles</ID>
+                  <Name>Nb articles</Name>
+                  <DataType>BigInt</DataType>
+                  <Source>
+                    <DataType>BigInt</DataType>
+                    <NullProcessing>ZeroOrBlank</NullProcessing>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>cube_v_F_Ventes</TableID>
+                      <ColumnID>nb_articles</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+              </Measures>
+              <StorageMode>Molap</StorageMode>
+              <ProcessingMode>Regular</ProcessingMode>
+              <Dimensions>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Temps</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Jour</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>cube_v_F_Ventes</TableID>
+                            <ColumnID>date_sk</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Produit</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Produit</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>cube_v_F_Ventes</TableID>
+                            <ColumnID>produit_sk</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Vendeur</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Vendeur</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>cube_v_F_Ventes</TableID>
+                            <ColumnID>vendeur_sk</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Géographie</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Ville</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>cube_v_F_Ventes</TableID>
+                            <ColumnID>geo_sk</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Client</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Client</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>cube_v_F_Ventes</TableID>
+                            <ColumnID>client_sk</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+              <Partitions>
+                <Partition>
+                  <ID>Ventes_historique</ID>
+                  <Name>Ventes_historique</Name>
+                  <Source xsi:type="QueryBinding">
+                    <DataSourceID>Olist360DW</DataSourceID>
+                    <QueryDefinition>SELECT * FROM cube.v_F_Ventes WHERE date_sk &lt; 20190101</QueryDefinition>
+                  </Source>
+                  <StorageMode>Molap</StorageMode>
+                  <ProcessingMode>Regular</ProcessingMode>
+                  <AggregationDesignID>Agregations_Ventes</AggregationDesignID>
+                </Partition>
+                <Partition>
+                  <ID>Ventes_courante</ID>
+                  <Name>Ventes_courante</Name>
+                  <Source xsi:type="QueryBinding">
+                    <DataSourceID>Olist360DW</DataSourceID>
+                    <QueryDefinition>SELECT * FROM cube.v_F_Ventes WHERE date_sk &gt;= 20190101</QueryDefinition>
+                  </Source>
+                  <StorageMode>Molap</StorageMode>
+                  <ProcessingMode>Regular</ProcessingMode>
+                  <AggregationDesignID>Agregations_Ventes</AggregationDesignID>
+                </Partition>
+              </Partitions>
+              <AggregationDesigns>
+                <AggregationDesign>
+                  <ID>Agregations_Ventes</ID>
+                  <Name>Agregations_Ventes</Name>
+                  <Aggregations>
+                    <Aggregation>
+                      <ID>Mois x Categorie x Etat - cube A</ID>
+                      <Name>Mois x Categorie x Etat - cube A</Name>
+                      <Dimensions>
+                        <Dimension>
+                          <CubeDimensionID>Géographie</CubeDimensionID>
+                          <Attributes>
+                            <Attribute>
+                              <AttributeID>État</AttributeID>
+                            </Attribute>
+                          </Attributes>
+                        </Dimension>
+                        <Dimension>
+                          <CubeDimensionID>Temps</CubeDimensionID>
+                          <Attributes>
+                            <Attribute>
+                              <AttributeID>Mois</AttributeID>
+                            </Attribute>
+                          </Attributes>
+                        </Dimension>
+                        <Dimension>
+                          <CubeDimensionID>Produit</CubeDimensionID>
+                          <Attributes>
+                            <Attribute>
+                              <AttributeID>Catégorie</AttributeID>
+                            </Attribute>
+                          </Attributes>
+                        </Dimension>
+                      </Dimensions>
+                    </Aggregation>
+                    <Aggregation>
+                      <ID>Mois x Categorie</ID>
+                      <Name>Mois x Categorie</Name>
+                      <Dimensions>
+                        <Dimension>
+                          <CubeDimensionID>Temps</CubeDimensionID>
+                          <Attributes>
+                            <Attribute>
+                              <AttributeID>Mois</AttributeID>
+                            </Attribute>
+                          </Attributes>
+                        </Dimension>
+                        <Dimension>
+                          <CubeDimensionID>Produit</CubeDimensionID>
+                          <Attributes>
+                            <Attribute>
+                              <AttributeID>Catégorie</AttributeID>
+                            </Attribute>
+                          </Attributes>
+                        </Dimension>
+                      </Dimensions>
+                    </Aggregation>
+                    <Aggregation>
+                      <ID>Mois x Vendeur</ID>
+                      <Name>Mois x Vendeur</Name>
+                      <Dimensions>
+                        <Dimension>
+                          <CubeDimensionID>Temps</CubeDimensionID>
+                          <Attributes>
+                            <Attribute>
+                              <AttributeID>Mois</AttributeID>
+                            </Attribute>
+                          </Attributes>
+                        </Dimension>
+                        <Dimension>
+                          <CubeDimensionID>Vendeur</CubeDimensionID>
+                          <Attributes>
+                            <Attribute>
+                              <AttributeID>Vendeur</AttributeID>
+                            </Attribute>
+                          </Attributes>
+                        </Dimension>
+                      </Dimensions>
+                    </Aggregation>
+                  </Aggregations>
+                </AggregationDesign>
+              </AggregationDesigns>
+            </MeasureGroup>
+            <MeasureGroup>
+              <ID>Livraison</ID>
+              <Name>Livraison</Name>
+              <Measures>
+                <Measure>
+                  <ID>Jours de retard</ID>
+                  <Name>Jours de retard</Name>
+                  <DataType>BigInt</DataType>
+                  <Source>
+                    <DataType>BigInt</DataType>
+                    <NullProcessing>ZeroOrBlank</NullProcessing>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>cube_v_F_Livraison</TableID>
+                      <ColumnID>jours_retard</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Délai total</ID>
+                  <Name>Délai total</Name>
+                  <DataType>BigInt</DataType>
+                  <Source>
+                    <DataType>BigInt</DataType>
+                    <NullProcessing>ZeroOrBlank</NullProcessing>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>cube_v_F_Livraison</TableID>
+                      <ColumnID>delai_total</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Livraisons en retard</ID>
+                  <Name>Livraisons en retard</Name>
+                  <DataType>BigInt</DataType>
+                  <Source>
+                    <DataType>BigInt</DataType>
+                    <NullProcessing>ZeroOrBlank</NullProcessing>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>cube_v_F_Livraison</TableID>
+                      <ColumnID>ind_retard</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Somme des notes</ID>
+                  <Name>Somme des notes</Name>
+                  <DataType>BigInt</DataType>
+                  <Source>
+                    <DataType>BigInt</DataType>
+                    <NullProcessing>ZeroOrBlank</NullProcessing>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>cube_v_F_Livraison</TableID>
+                      <ColumnID>note</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Nb avis</ID>
+                  <Name>Nb avis</Name>
+                  <DataType>BigInt</DataType>
+                  <Source>
+                    <DataType>BigInt</DataType>
+                    <NullProcessing>ZeroOrBlank</NullProcessing>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>cube_v_F_Livraison</TableID>
+                      <ColumnID>nb_avis</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Précipitations mm</ID>
+                  <Name>Précipitations mm</Name>
+                  <Source>
+                    <DataType>Double</DataType>
+                    <NullProcessing>ZeroOrBlank</NullProcessing>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>cube_v_F_Livraison</TableID>
+                      <ColumnID>precipitation_mm</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0.0</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Nb livraisons</ID>
+                  <Name>Nb livraisons</Name>
+                  <DataType>BigInt</DataType>
+                  <Source>
+                    <DataType>BigInt</DataType>
+                    <NullProcessing>ZeroOrBlank</NullProcessing>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>cube_v_F_Livraison</TableID>
+                      <ColumnID>nb_livraisons</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+              </Measures>
+              <StorageMode>Molap</StorageMode>
+              <ProcessingMode>Regular</ProcessingMode>
+              <Dimensions>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Temps</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Jour</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>cube_v_F_Livraison</TableID>
+                            <ColumnID>date_sk</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Vendeur</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Vendeur</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>cube_v_F_Livraison</TableID>
+                            <ColumnID>vendeur_sk</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Géographie</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Ville</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>cube_v_F_Livraison</TableID>
+                            <ColumnID>geo_sk</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Client</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Client</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>cube_v_F_Livraison</TableID>
+                            <ColumnID>client_sk</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Profil Livraison</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Profil</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>cube_v_F_Livraison</TableID>
+                            <ColumnID>profil_sk</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+              <Partitions>
+                <Partition>
+                  <ID>Livraison_historique</ID>
+                  <Name>Livraison_historique</Name>
+                  <Source xsi:type="QueryBinding">
+                    <DataSourceID>Olist360DW</DataSourceID>
+                    <QueryDefinition>SELECT * FROM cube.v_F_Livraison WHERE date_sk &lt; 20190101</QueryDefinition>
+                  </Source>
+                  <StorageMode>Molap</StorageMode>
+                  <ProcessingMode>Regular</ProcessingMode>
+                  <AggregationDesignID>Agregations_Livraison</AggregationDesignID>
+                </Partition>
+                <Partition>
+                  <ID>Livraison_courante</ID>
+                  <Name>Livraison_courante</Name>
+                  <Source xsi:type="QueryBinding">
+                    <DataSourceID>Olist360DW</DataSourceID>
+                    <QueryDefinition>SELECT * FROM cube.v_F_Livraison WHERE date_sk &gt;= 20190101</QueryDefinition>
+                  </Source>
+                  <StorageMode>Molap</StorageMode>
+                  <ProcessingMode>Regular</ProcessingMode>
+                  <AggregationDesignID>Agregations_Livraison</AggregationDesignID>
+                </Partition>
+              </Partitions>
+              <AggregationDesigns>
+                <AggregationDesign>
+                  <ID>Agregations_Livraison</ID>
+                  <Name>Agregations_Livraison</Name>
+                  <Aggregations>
+                    <Aggregation>
+                      <ID>Mois x Etat</ID>
+                      <Name>Mois x Etat</Name>
+                      <Dimensions>
+                        <Dimension>
+                          <CubeDimensionID>Temps</CubeDimensionID>
+                          <Attributes>
+                            <Attribute>
+                              <AttributeID>Mois</AttributeID>
+                            </Attribute>
+                          </Attributes>
+                        </Dimension>
+                        <Dimension>
+                          <CubeDimensionID>Géographie</CubeDimensionID>
+                          <Attributes>
+                            <Attribute>
+                              <AttributeID>État</AttributeID>
+                            </Attribute>
+                          </Attributes>
+                        </Dimension>
+                      </Dimensions>
+                    </Aggregation>
+                    <Aggregation>
+                      <ID>Tranches retard x pluie</ID>
+                      <Name>Tranches retard x pluie</Name>
+                      <Dimensions>
+                        <Dimension>
+                          <CubeDimensionID>Profil Livraison</CubeDimensionID>
+                          <Attributes>
+                            <Attribute>
+                              <AttributeID>Tranche de retard</AttributeID>
+                            </Attribute>
+                            <Attribute>
+                              <AttributeID>Tranche de pluie</AttributeID>
+                            </Attribute>
+                          </Attributes>
+                        </Dimension>
+                      </Dimensions>
+                    </Aggregation>
+                  </Aggregations>
+                </AggregationDesign>
+              </AggregationDesigns>
+            </MeasureGroup>
+            <MeasureGroup>
+              <ID>Paiement</ID>
+              <Name>Paiement</Name>
+              <Measures>
+                <Measure>
+                  <ID>Valeur payée</ID>
+                  <Name>Valeur payée</Name>
+                  <Source>
+                    <DataType>Double</DataType>
+                    <NullProcessing>ZeroOrBlank</NullProcessing>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>cube_v_F_Paiement</TableID>
+                      <ColumnID>valeur_payee</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0.00</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Valeur payée EUR</ID>
+                  <Name>Valeur payée EUR</Name>
+                  <Source>
+                    <DataType>Double</DataType>
+                    <NullProcessing>ZeroOrBlank</NullProcessing>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>cube_v_F_Paiement</TableID>
+                      <ColumnID>valeur_payee_eur</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0.00</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Nb échéances</ID>
+                  <Name>Nb échéances</Name>
+                  <DataType>BigInt</DataType>
+                  <Source>
+                    <DataType>BigInt</DataType>
+                    <NullProcessing>ZeroOrBlank</NullProcessing>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>cube_v_F_Paiement</TableID>
+                      <ColumnID>nb_echeances</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Nb paiements</ID>
+                  <Name>Nb paiements</Name>
+                  <DataType>BigInt</DataType>
+                  <Source>
+                    <DataType>BigInt</DataType>
+                    <NullProcessing>ZeroOrBlank</NullProcessing>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>cube_v_F_Paiement</TableID>
+                      <ColumnID>nb_paiements</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+              </Measures>
+              <StorageMode>Molap</StorageMode>
+              <ProcessingMode>Regular</ProcessingMode>
+              <Dimensions>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Temps</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Jour</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>cube_v_F_Paiement</TableID>
+                            <ColumnID>date_sk</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Paiement</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Type de paiement</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>cube_v_F_Paiement</TableID>
+                            <ColumnID>paiement_sk</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+              <Partitions>
+                <Partition>
+                  <ID>Paiement_historique</ID>
+                  <Name>Paiement_historique</Name>
+                  <Source xsi:type="QueryBinding">
+                    <DataSourceID>Olist360DW</DataSourceID>
+                    <QueryDefinition>SELECT * FROM cube.v_F_Paiement WHERE date_sk &lt; 20190101</QueryDefinition>
+                  </Source>
+                  <StorageMode>Molap</StorageMode>
+                  <ProcessingMode>Regular</ProcessingMode>
+                  <AggregationDesignID>Agregations_Paiement</AggregationDesignID>
+                </Partition>
+                <Partition>
+                  <ID>Paiement_courante</ID>
+                  <Name>Paiement_courante</Name>
+                  <Source xsi:type="QueryBinding">
+                    <DataSourceID>Olist360DW</DataSourceID>
+                    <QueryDefinition>SELECT * FROM cube.v_F_Paiement WHERE date_sk &gt;= 20190101</QueryDefinition>
+                  </Source>
+                  <StorageMode>Molap</StorageMode>
+                  <ProcessingMode>Regular</ProcessingMode>
+                  <AggregationDesignID>Agregations_Paiement</AggregationDesignID>
+                </Partition>
+              </Partitions>
+              <AggregationDesigns>
+                <AggregationDesign>
+                  <ID>Agregations_Paiement</ID>
+                  <Name>Agregations_Paiement</Name>
+                  <Aggregations>
+                    <Aggregation>
+                      <ID>Mois x Type</ID>
+                      <Name>Mois x Type</Name>
+                      <Dimensions>
+                        <Dimension>
+                          <CubeDimensionID>Temps</CubeDimensionID>
+                          <Attributes>
+                            <Attribute>
+                              <AttributeID>Mois</AttributeID>
+                            </Attribute>
+                          </Attributes>
+                        </Dimension>
+                        <Dimension>
+                          <CubeDimensionID>Paiement</CubeDimensionID>
+                          <Attributes>
+                            <Attribute>
+                              <AttributeID>Type de paiement</AttributeID>
+                            </Attribute>
+                          </Attributes>
+                        </Dimension>
+                      </Dimensions>
+                    </Aggregation>
+                  </Aggregations>
+                </AggregationDesign>
+              </AggregationDesigns>
+            </MeasureGroup>
+          </MeasureGroups>
+          <Source>
+            <DataSourceViewID>Olist360DSV</DataSourceViewID>
+          </Source>
+          <MdxScripts>
+            <MdxScript>
+              <ID>MdxScript</ID>
+              <Name>MdxScript</Name>
+              <Commands>
+                <Command>
+                  <Text>CALCULATE;
+CREATE MEMBER CURRENTCUBE.[Measures].[Retard moyen (j)] AS IIF([Measures].[Nb livraisons] = 0, NULL, [Measures].[Jours de retard] / [Measures].[Nb livraisons]), FORMAT_STRING = '0.00', ASSOCIATED_MEASURE_GROUP = 'Livraison';
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux de retard] AS IIF([Measures].[Nb livraisons] = 0, NULL, [Measures].[Livraisons en retard] / [Measures].[Nb livraisons]), FORMAT_STRING = 'Percent', ASSOCIATED_MEASURE_GROUP = 'Livraison';
+CREATE MEMBER CURRENTCUBE.[Measures].[Délai moyen (j)] AS IIF([Measures].[Nb livraisons] = 0, NULL, [Measures].[Délai total] / [Measures].[Nb livraisons]), FORMAT_STRING = '0.0', ASSOCIATED_MEASURE_GROUP = 'Livraison';
+CREATE MEMBER CURRENTCUBE.[Measures].[Note moyenne] AS IIF([Measures].[Nb avis] = 0, NULL, [Measures].[Somme des notes] / [Measures].[Nb avis]), FORMAT_STRING = '0.00', ASSOCIATED_MEASURE_GROUP = 'Livraison';
+CREATE MEMBER CURRENTCUBE.[Measures].[Pluie moyenne (mm)] AS IIF([Measures].[Nb livraisons] = 0, NULL, [Measures].[Précipitations mm] / [Measures].[Nb livraisons]), FORMAT_STRING = '0.0', ASSOCIATED_MEASURE_GROUP = 'Livraison';
+CREATE MEMBER CURRENTCUBE.[Measures].[Échéances moyennes] AS IIF([Measures].[Nb paiements] = 0, NULL, [Measures].[Nb échéances] / [Measures].[Nb paiements]), FORMAT_STRING = '0.00', ASSOCIATED_MEASURE_GROUP = 'Paiement';
+CREATE MEMBER CURRENTCUBE.[Measures].[Prix moyen article] AS IIF([Measures].[Nb articles] = 0, NULL, [Measures].[CA] / [Measures].[Nb articles]), FORMAT_STRING = '#,##0.00', ASSOCIATED_MEASURE_GROUP = 'Ventes';</Text>
+                </Command>
+              </Commands>
+            </MdxScript>
+          </MdxScripts>
+        </Cube>
+      </Cubes>
+      <DataSources>
+        <DataSource xsi:type="RelationalDataSource">
+          <ID>Olist360DW</ID>
+          <Name>Olist360DW</Name>
+          <ConnectionString>Provider=MSOLEDBSQL19.1;Data Source=localhost\SQL2025;Integrated Security=SSPI;Initial Catalog=Olist360DW;Use Encryption for Data=Optional;Trust Server Certificate=True</ConnectionString>
+          <ImpersonationInfo>
+            <ImpersonationMode>ImpersonateServiceAccount</ImpersonationMode>
+          </ImpersonationInfo>
+          <Timeout>PT0S</Timeout>
+        </DataSource>
+      </DataSources>
+      <DataSourceViews>
+        <DataSourceView>
+          <ID>Olist360DSV</ID>
+          <Name>Olist360DSV</Name>
+          <DataSourceID>Olist360DW</DataSourceID>
+          <Schema>
+            <xs:schema id="Olist360DSV" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+              <xs:element name="Olist360DSV" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+                <xs:complexType>
+                  <xs:choice minOccurs="0" maxOccurs="unbounded">
+                    <xs:element name="cube_v_Temps" msprop:DbTableName="v_Temps" msprop:FriendlyName="v_Temps" msprop:TableType="View" msprop:DbSchemaName="cube">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="date_sk" type="xs:int" />
+                          <xs:element name="lib_jour" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="10" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="cle_mois" msdata:ReadOnly="true" type="xs:int" minOccurs="0" />
+                          <xs:element name="lib_mois" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="20" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="cle_trimestre" msdata:ReadOnly="true" type="xs:int" minOccurs="0" />
+                          <xs:element name="lib_trimestre" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="10" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="annee" msdata:ReadOnly="true" type="xs:int" minOccurs="0" />
+                          <xs:element name="lib_annee" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="4" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="cube_v_Produit" msprop:DbTableName="v_Produit" msprop:FriendlyName="v_Produit" msprop:TableType="View" msprop:DbSchemaName="cube">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="produit_sk" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="product_id">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="64" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="categorie">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="100" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="categorie_en" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="100" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="cube_v_Vendeur" msprop:DbTableName="v_Vendeur" msprop:FriendlyName="v_Vendeur" msprop:TableType="View" msprop:DbSchemaName="cube">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="vendeur_sk" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="seller_id">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="64" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="ville" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="100" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="etat" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="2" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="cube_v_Geographie" msprop:DbTableName="v_Geographie" msprop:FriendlyName="v_Geographie" msprop:TableType="View" msprop:DbSchemaName="cube">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="geo_sk" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="lib_ville" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="105" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="etat">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="2" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="nom_etat" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="40" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="region" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="20" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="cube_v_Client" msprop:DbTableName="v_Client" msprop:FriendlyName="v_Client" msprop:TableType="View" msprop:DbSchemaName="cube">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="client_sk" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="customer_unique_id">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="64" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="ville" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="100" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="etat" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="2" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="version" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="18" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="cube_v_Paiement" msprop:DbTableName="v_Paiement" msprop:FriendlyName="v_Paiement" msprop:TableType="View" msprop:DbSchemaName="cube">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="paiement_sk" msdata:ReadOnly="true" msdata:AutoIncrement="true" type="xs:int" />
+                          <xs:element name="type_paiement">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="30" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="lib_paiement" msdata:ReadOnly="true" minOccurs="0">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="40" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="cube_v_Profil_Livraison" msprop:DbTableName="v_Profil_Livraison" msprop:FriendlyName="v_Profil_Livraison" msprop:TableType="View" msprop:DbSchemaName="cube">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="profil_sk" type="xs:int" />
+                          <xs:element name="ordre_retard" type="xs:unsignedByte" />
+                          <xs:element name="tranche_retard">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="30" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element name="ordre_pluie" type="xs:unsignedByte" />
+                          <xs:element name="tranche_pluie">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:maxLength value="30" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="cube_v_F_Ventes" msprop:DbTableName="v_F_Ventes" msprop:FriendlyName="v_F_Ventes" msprop:TableType="View" msprop:DbSchemaName="cube">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="date_sk" type="xs:int" />
+                          <xs:element name="produit_sk" type="xs:int" />
+                          <xs:element name="vendeur_sk" type="xs:int" />
+                          <xs:element name="geo_sk" type="xs:int" />
+                          <xs:element name="client_sk" type="xs:int" />
+                          <xs:element name="ca" type="xs:decimal" />
+                          <xs:element name="frais_port" type="xs:decimal" />
+                          <xs:element name="ca_eur" msdata:ReadOnly="true" type="xs:decimal" minOccurs="0" />
+                          <xs:element name="nb_articles" type="xs:int" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="cube_v_F_Livraison" msprop:DbTableName="v_F_Livraison" msprop:FriendlyName="v_F_Livraison" msprop:TableType="View" msprop:DbSchemaName="cube">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="date_sk" type="xs:int" />
+                          <xs:element name="vendeur_sk" type="xs:int" />
+                          <xs:element name="geo_sk" type="xs:int" />
+                          <xs:element name="client_sk" type="xs:int" />
+                          <xs:element name="profil_sk" type="xs:int" />
+                          <xs:element name="jours_retard" type="xs:int" />
+                          <xs:element name="delai_total" type="xs:int" />
+                          <xs:element name="ind_retard" type="xs:unsignedByte" />
+                          <xs:element name="note" msdata:ReadOnly="true" type="xs:int" minOccurs="0" />
+                          <xs:element name="nb_avis" type="xs:int" />
+                          <xs:element name="precipitation_mm" msdata:ReadOnly="true" type="xs:decimal" minOccurs="0" />
+                          <xs:element name="nb_livraisons" type="xs:int" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="cube_v_F_Paiement" msprop:DbTableName="v_F_Paiement" msprop:FriendlyName="v_F_Paiement" msprop:TableType="View" msprop:DbSchemaName="cube">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="date_sk" type="xs:int" />
+                          <xs:element name="paiement_sk" type="xs:int" />
+                          <xs:element name="valeur_payee" type="xs:decimal" />
+                          <xs:element name="valeur_payee_eur" msdata:ReadOnly="true" type="xs:decimal" minOccurs="0" />
+                          <xs:element name="nb_echeances" type="xs:int" />
+                          <xs:element name="nb_paiements" type="xs:int" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:choice>
+                </xs:complexType>
+                <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//cube_v_Temps" />
+                  <xs:field xpath="date_sk" />
+                </xs:unique>
+                <xs:unique name="cube_v_Produit_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//cube_v_Produit" />
+                  <xs:field xpath="produit_sk" />
+                </xs:unique>
+                <xs:unique name="cube_v_Vendeur_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//cube_v_Vendeur" />
+                  <xs:field xpath="vendeur_sk" />
+                </xs:unique>
+                <xs:unique name="cube_v_Geographie_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//cube_v_Geographie" />
+                  <xs:field xpath="geo_sk" />
+                </xs:unique>
+                <xs:unique name="cube_v_Client_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//cube_v_Client" />
+                  <xs:field xpath="client_sk" />
+                </xs:unique>
+                <xs:unique name="cube_v_Paiement_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//cube_v_Paiement" />
+                  <xs:field xpath="paiement_sk" />
+                </xs:unique>
+                <xs:unique name="cube_v_Profil_Livraison_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//cube_v_Profil_Livraison" />
+                  <xs:field xpath="profil_sk" />
+                </xs:unique>
+              </xs:element>
+              <xs:annotation>
+                <xs:appinfo>
+                  <msdata:Relationship name="FK_v_F_Ventes_v_Temps_date_sk" msdata:parent="cube_v_Temps" msdata:child="cube_v_F_Ventes" msdata:parentkey="date_sk" msdata:childkey="date_sk" />
+                  <msdata:Relationship name="FK_v_F_Ventes_v_Produit_produit_sk" msdata:parent="cube_v_Produit" msdata:child="cube_v_F_Ventes" msdata:parentkey="produit_sk" msdata:childkey="produit_sk" />
+                  <msdata:Relationship name="FK_v_F_Ventes_v_Vendeur_vendeur_sk" msdata:parent="cube_v_Vendeur" msdata:child="cube_v_F_Ventes" msdata:parentkey="vendeur_sk" msdata:childkey="vendeur_sk" />
+                  <msdata:Relationship name="FK_v_F_Ventes_v_Geographie_geo_sk" msdata:parent="cube_v_Geographie" msdata:child="cube_v_F_Ventes" msdata:parentkey="geo_sk" msdata:childkey="geo_sk" />
+                  <msdata:Relationship name="FK_v_F_Ventes_v_Client_client_sk" msdata:parent="cube_v_Client" msdata:child="cube_v_F_Ventes" msdata:parentkey="client_sk" msdata:childkey="client_sk" />
+                  <msdata:Relationship name="FK_v_F_Livraison_v_Temps_date_sk" msdata:parent="cube_v_Temps" msdata:child="cube_v_F_Livraison" msdata:parentkey="date_sk" msdata:childkey="date_sk" />
+                  <msdata:Relationship name="FK_v_F_Livraison_v_Vendeur_vendeur_sk" msdata:parent="cube_v_Vendeur" msdata:child="cube_v_F_Livraison" msdata:parentkey="vendeur_sk" msdata:childkey="vendeur_sk" />
+                  <msdata:Relationship name="FK_v_F_Livraison_v_Geographie_geo_sk" msdata:parent="cube_v_Geographie" msdata:child="cube_v_F_Livraison" msdata:parentkey="geo_sk" msdata:childkey="geo_sk" />
+                  <msdata:Relationship name="FK_v_F_Livraison_v_Client_client_sk" msdata:parent="cube_v_Client" msdata:child="cube_v_F_Livraison" msdata:parentkey="client_sk" msdata:childkey="client_sk" />
+                  <msdata:Relationship name="FK_v_F_Livraison_v_Profil_Livraison_profil_sk" msdata:parent="cube_v_Profil_Livraison" msdata:child="cube_v_F_Livraison" msdata:parentkey="profil_sk" msdata:childkey="profil_sk" />
+                  <msdata:Relationship name="FK_v_F_Paiement_v_Temps_date_sk" msdata:parent="cube_v_Temps" msdata:child="cube_v_F_Paiement" msdata:parentkey="date_sk" msdata:childkey="date_sk" />
+                  <msdata:Relationship name="FK_v_F_Paiement_v_Paiement_paiement_sk" msdata:parent="cube_v_Paiement" msdata:child="cube_v_F_Paiement" msdata:parentkey="paiement_sk" msdata:childkey="paiement_sk" />
+                </xs:appinfo>
+              </xs:annotation>
+            </xs:schema>
+            <Olist360DSV xmlns="" />
+          </Schema>
+        </DataSourceView>
+      </DataSourceViews>
+    </Database>
+  </ObjectDefinition>
+</Create>

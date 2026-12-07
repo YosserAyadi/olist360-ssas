@@ -1,0 +1,236 @@
+{
+ "mesures": [
+  {
+   "categorie": "Volume",
+   "source": "orders",
+   "mesure": "lignes",
+   "valeur": 99441
+  },
+  {
+   "categorie": "Volume",
+   "source": "order_items",
+   "mesure": "lignes",
+   "valeur": 112650
+  },
+  {
+   "categorie": "Volume",
+   "source": "order_payments",
+   "mesure": "lignes",
+   "valeur": 103886
+  },
+  {
+   "categorie": "Volume",
+   "source": "order_reviews",
+   "mesure": "lignes",
+   "valeur": 99224
+  },
+  {
+   "categorie": "Volume",
+   "source": "customers",
+   "mesure": "lignes",
+   "valeur": 99441
+  },
+  {
+   "categorie": "Volume",
+   "source": "sellers",
+   "mesure": "lignes",
+   "valeur": 3095
+  },
+  {
+   "categorie": "Volume",
+   "source": "products",
+   "mesure": "lignes",
+   "valeur": 32951
+  },
+  {
+   "categorie": "Volume",
+   "source": "geolocation",
+   "mesure": "lignes",
+   "valeur": 1000163
+  },
+  {
+   "categorie": "Volume",
+   "source": "category_translation",
+   "mesure": "lignes",
+   "valeur": 71
+  },
+  {
+   "categorie": "Volume",
+   "source": "orders",
+   "mesure": "commandes distinctes",
+   "valeur": 99441
+  },
+  {
+   "categorie": "Volume",
+   "source": "customers",
+   "mesure": "clients uniques (customer_unique_id)",
+   "valeur": 96096
+  },
+  {
+   "categorie": "Volume",
+   "source": "products",
+   "mesure": "produits",
+   "valeur": 32951
+  },
+  {
+   "categorie": "Volume",
+   "source": "sellers",
+   "mesure": "vendeurs",
+   "valeur": 3095
+  },
+  {
+   "categorie": "Volume",
+   "source": "products",
+   "mesure": "catégories (pt)",
+   "valeur": 73
+  },
+  {
+   "categorie": "Volume",
+   "source": "customers",
+   "mesure": "États clients",
+   "valeur": 27
+  },
+  {
+   "categorie": "Volume",
+   "source": "customers",
+   "mesure": "villes clientes (brutes)",
+   "valeur": 4310
+  },
+  {
+   "categorie": "Volume",
+   "source": "orders",
+   "mesure": "jours avec achat",
+   "valeur": 634
+  },
+  {
+   "categorie": "Volume",
+   "source": "orders",
+   "mesure": "mois d'activité",
+   "valeur": 25
+  },
+  {
+   "categorie": "Doublons",
+   "source": "order_reviews",
+   "mesure": "review_id présents plusieurs fois",
+   "valeur": 789
+  },
+  {
+   "categorie": "Doublons",
+   "source": "order_reviews",
+   "mesure": "commandes ayant plus d'un avis",
+   "valeur": 547
+  },
+  {
+   "categorie": "Doublons",
+   "source": "geolocation",
+   "mesure": "lignes",
+   "valeur": 1000163
+  },
+  {
+   "categorie": "Doublons",
+   "source": "geolocation",
+   "mesure": "préfixes postaux distincts",
+   "valeur": 19015
+  },
+  {
+   "categorie": "Doublons",
+   "source": "geolocation",
+   "mesure": "lignes exactement répétées",
+   "valeur": 261831
+  },
+  {
+   "categorie": "Manquantes",
+   "source": "products",
+   "mesure": "produits sans catégorie",
+   "valeur": 610
+  },
+  {
+   "categorie": "Manquantes",
+   "source": "orders",
+   "mesure": "date de livraison client vide",
+   "valeur": 2965
+  },
+  {
+   "categorie": "Manquantes",
+   "source": "orders",
+   "mesure": "date d'approbation vide",
+   "valeur": 160
+  },
+  {
+   "categorie": "Manquantes",
+   "source": "orders",
+   "mesure": "livraison vide et statut annulé/en cours",
+   "valeur": 2957
+  },
+  {
+   "categorie": "Manquantes",
+   "source": "order_reviews",
+   "mesure": "titre vide",
+   "valeur": 87656
+  },
+  {
+   "categorie": "Manquantes",
+   "source": "order_reviews",
+   "mesure": "commentaire vide",
+   "valeur": 58247
+  },
+  {
+   "categorie": "Formats",
+   "source": "customers",
+   "mesure": "préfixes < 5 chiffres si lus comme entiers",
+   "valeur": 23995
+  },
+  {
+   "categorie": "Formats",
+   "source": "customers",
+   "mesure": "villes distinctes après normalisation",
+   "valeur": 4305
+  },
+  {
+   "categorie": "Formats",
+   "source": "geolocation",
+   "mesure": "villes brutes distinctes",
+   "valeur": 8463
+  },
+  {
+   "categorie": "Formats",
+   "source": "geolocation",
+   "mesure": "villes distinctes après normalisation",
+   "valeur": 6324
+  },
+  {
+   "categorie": "Formats",
+   "source": "products",
+   "mesure": "colonnes mal orthographiées (lenght)",
+   "valeur": 2
+  },
+  {
+   "categorie": "Formats",
+   "source": "orders",
+   "mesure": "dates d'achat stockées en texte (toutes)",
+   "valeur": 99441
+  },
+  {
+   "categorie": "Incohérences",
+   "source": "products",
+   "mesure": "catégories sans traduction anglaise",
+   "valeur": 2
+  },
+  {
+   "categorie": "Incohérences",
+   "source": "orders",
+   "mesure": "livraison antérieure à l'achat",
+   "valeur": 0
+  },
+  {
+   "categorie": "Incohérences",
+   "source": "order_items",
+   "mesure": "prix ≤ 0",
+   "valeur": 0
+  }
+ ],
+ "categories_sans_traduction": [
+  "pc_gamer",
+  "portateis_cozinha_e_preparadores_de_alimentos"
+ ]
+}

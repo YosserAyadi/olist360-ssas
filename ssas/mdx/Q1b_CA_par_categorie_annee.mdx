@@ -1,0 +1,2 @@
+﻿SELECT NON EMPTY [Temps].[Année].&[2017] : [Temps].[Année].&[2018] ON 0,
+     TOPCOUNT([Produit].[Catégorie].[Catégorie].MEMBERS, 10, [Measures].[CA]) ON 1 FROM [Olist360] WHERE [Measures].[CA]

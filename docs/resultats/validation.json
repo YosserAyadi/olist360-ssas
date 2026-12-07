@@ -1,0 +1,101 @@
+{
+ "rapprochements": [
+  {
+   "controle": "CA commandes non annulées : CSV = ED (lot S1)",
+   "source": 13494400.74,
+   "cible": 13494400.74,
+   "ok": 1.0
+  },
+  {
+   "controle": "Articles non annulés : CSV = ED (lot S1)",
+   "source": 112101,
+   "cible": 112101,
+   "ok": true
+  },
+  {
+   "controle": "CA total : ED = cube MOLAP",
+   "source": 13543256.95,
+   "cible": 13543256.95,
+   "ok": true
+  },
+  {
+   "controle": "Valeur payée : CSV = ED (lot S1)",
+   "source": 16008872.12,
+   "cible": 16008872.12,
+   "ok": 1.0
+  },
+  {
+   "controle": "Valeur payée totale : ED = cube MOLAP",
+   "source": 16065876.64,
+   "cible": 16065876.64,
+   "ok": true
+  },
+  {
+   "controle": "Commandes avec avis : CSV = staging (1 avis / commande, R1)",
+   "source": 98673,
+   "cible": 97321,
+   "ok": null
+  }
+ ],
+ "rejeu": {
+  "fichier": "commandes_20261207_183604_00000.json",
+  "code_dtexec": 0,
+  "avant": [
+   112509,
+   104165,
+   97981,
+   14
+  ],
+  "apres": [
+   112509,
+   104165,
+   97981,
+   14
+  ],
+  "identique": true,
+  "journal": [
+   22,
+   14,
+   2,
+   6,
+   1
+  ]
+ },
+ "cas_manuels": [
+  {
+   "regle": "R1",
+   "lignes": 13,
+   "exemple_motif": "Doublon écarté : version plus récente conservée"
+  },
+  {
+   "regle": "R4",
+   "lignes": 10,
+   "exemple_motif": "État client inconnu : XX"
+  },
+  {
+   "regle": "R5",
+   "lignes": 7,
+   "exemple_motif": "Date illisible ou champ obligatoire absent"
+  },
+  {
+   "regle": "R6",
+   "lignes": 15,
+   "exemple_motif": "Commande rejetée avec sa ligne invalide : Prix ≤ 0 ou non numérique : -118.88"
+  },
+  {
+   "regle": "R7",
+   "lignes": 4,
+   "exemple_motif": "Date de livraison antérieure à la date d'achat"
+  }
+ ],
+ "bouclage_lots": [
+  [
+   33,
+   113233,
+   113184,
+   36,
+   13,
+   1
+  ]
+ ]
+}
