@@ -304,7 +304,7 @@ BEGIN
         VALUES (s.order_id, s.payment_sequential, s.date_sk, s.paiement_sk, s.payment_value, s.val_eur, s.payment_installments, @batch_id);
 END
 GO
-/* Contrôle systématique : lignes lues = chargées + rejetées + doublons écartés */
+/* Contrôle systématique : lignes lues = chargées + rejetées + doublons écartés + mises en quarantaine (R8, sql/05_quarantaine.sql) */
 CREATE OR ALTER PROCEDURE etl.p_fin_lot @batch_id varchar(40)
 AS
 BEGIN
@@ -312,14 +312,24 @@ BEGIN
     DECLARE @lues int = (SELECT COUNT(*) FROM stg.lignes_brut WHERE batch_id = @batch_id),
             @chargees int = (SELECT COUNT(*) FROM stg.lignes WHERE batch_id = @batch_id),
             @rejetees int = (SELECT COUNT(*) FROM etl.rejets WHERE batch_id = @batch_id AND source NOT LIKE '%/%' AND regle <> 'R1'),
-            @doublons int = (SELECT COUNT(*) FROM etl.rejets WHERE batch_id = @batch_id AND source NOT LIKE '%/%' AND regle = 'R1');
+            @doublons int = (SELECT COUNT(*) FROM etl.rejets WHERE batch_id = @batch_id AND source NOT LIKE '%/%' AND regle = 'R1'),
+            @quarantaine int = 0;
+    IF OBJECT_ID('etl.quarantaine_lignes') IS NOT NULL
+        SELECT @quarantaine = COUNT(*) FROM etl.quarantaine_lignes ql
+        JOIN etl.quarantaine q ON q.quarantaine_id = ql.quarantaine_id
+        WHERE q.batch_id = @batch_id AND ql.batch_id = @batch_id;
     UPDATE etl.journal_lots
     SET fin = SYSDATETIME(), statut = 'OK', lignes_lues = @lues, lignes_chargees = @chargees, lignes_rejetees = @rejetees,
-        doublons_ecartes = @doublons, controle_ok = CASE WHEN @lues = @chargees + @rejetees + @doublons THEN 1 ELSE 0 END,
-        message = CONCAT(N'paiements : ', (SELECT COUNT(*) FROM stg.paiements), N' chargés ; avis : ', (SELECT COUNT(*) FROM stg.avis), N' chargés')
+        doublons_ecartes = @doublons,
+        controle_ok = CASE WHEN @lues = @chargees + @rejetees + @doublons + @quarantaine THEN 1 ELSE 0 END,
+        message = CONCAT(N'paiements : ', (SELECT COUNT(*) FROM stg.paiements), N' chargés ; avis : ', (SELECT COUNT(*) FROM stg.avis),
+                         N' chargés ; quarantaine R8 : ', @quarantaine, N' lignes')
     WHERE batch_id = @batch_id;
-    IF @lues <> @chargees + @rejetees + @doublons
-        THROW 50001, N'Contrôle de bouclage en échec : lues <> chargées + rejetées + doublons', 1;
+    IF COL_LENGTH('etl.journal_lots', 'lignes_quarantaine') IS NOT NULL
+        EXEC sp_executesql N'UPDATE etl.journal_lots SET lignes_quarantaine = @q WHERE batch_id = @b',
+                           N'@q int, @b varchar(40)', @q = @quarantaine, @b = @batch_id;
+    IF @lues <> @chargees + @rejetees + @doublons + @quarantaine
+        THROW 50001, N'Contrôle de bouclage en échec : lues <> chargées + rejetées + doublons + quarantaine', 1;
 END
 GO
 CREATE OR ALTER PROCEDURE etl.p_echec_lot @batch_id varchar(40), @message nvarchar(4000) = NULL

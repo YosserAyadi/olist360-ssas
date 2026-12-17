@@ -83,17 +83,25 @@ Join-Taches $p @($debut, $seq, $imp, $val, $dim, $fai, $fin)
 Add-GestionErreur $p
 $app.SaveToXml("$PSScriptRoot\Chargement_initial.dtsx", $p, $null)
 
-# ======================= Incremental.dtsx (S2 : lot déposé par le listener) =======================
-$p = New-Paquet 'Incremental' 'Lot incrémental de commandes simulées (S2) déjà copié dans stg.*_brut par le listener'
+# ======================= Incremental (S2 : lot déposé par le listener), en deux paquets =======================
+# Le listener enchaîne : Incremental_validation.dtsx (R1-R7) → scripts\gardien_ia.py scorer (R8, quarantaine IA)
+#                        → Incremental.dtsx (dimensions, faits, contrôle de bouclage, cube)
+$p = New-Paquet 'Incremental_validation' 'Lot incrémental S2 (déjà copié dans stg.*_brut par le listener) : début du lot et validation R1-R7'
 [void]$p.Variables.Add('batch_id', $false, 'User', 'S2-TEST')
 [void]$p.Variables.Add('fichier', $false, 'User', '')
 $debut = Add-Sql $p $p 'Début du lot' ('"EXEC etl.p_debut_lot ''" + @[User::batch_id] + "'', ''S2_SIMULE'', N''" + @[User::fichier] + "''"')
 $val = Add-Sql $p $p 'Valider (règles R1 à R7, rejets)' (Exec 'p_valider')
+Join-Taches $p @($debut, $val)
+Add-GestionErreur $p
+$app.SaveToXml("$PSScriptRoot\Incremental_validation.dtsx", $p, $null)
+
+$p = New-Paquet 'Incremental' 'Lot incrémental S2 après la validation R1-R7 et le gardien IA R8 : dimensions, faits, contrôle de bouclage, cube'
+[void]$p.Variables.Add('batch_id', $false, 'User', 'S2-TEST')
 $dim = Add-Sql $p $p 'Charger les dimensions (SCD1, SCD2 Client)' (Exec 'p_charger_dimensions')
 $fai = Add-Sql $p $p 'Charger les faits (MERGE, membre -1)' (Exec 'p_charger_faits')
-$fin = Add-Sql $p $p 'Fin du lot (contrôle de bouclage)' (Exec 'p_fin_lot')
+$fin = Add-Sql $p $p 'Fin du lot (contrôle de bouclage, quarantaine R8 comprise)' (Exec 'p_fin_lot')
 $cub = Add-TraitementCube $p $p 'Traiter le cube - partitions courantes' 'Incremental'
-Join-Taches $p @($debut, $val, $dim, $fai, $fin, $cub)
+Join-Taches $p @($dim, $fai, $fin, $cub)
 Add-GestionErreur $p
 $app.SaveToXml("$PSScriptRoot\Incremental.dtsx", $p, $null)
 

@@ -11,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 from commun import ARCHIVE, DATA, RACINE, connexion, executer_paquet
-from listener import extraire
+from listener import executer_lot, extraire
 
 RAW = DATA / "raw"
 OUT = RACINE / "docs" / "resultats"
@@ -61,7 +61,10 @@ def main() -> None:
     copie = RACINE / "landing" / "_rejeu.json"
     shutil.copy(fichier, copie)
     extraire(copie, batch)
-    code = executer_paquet("Incremental.dtsx", batch_id=batch, fichier=str(fichier))
+    try:                                   # même enchaînement que le listener : R1-R7 → R8 → chargement
+        executer_lot(batch, fichier); code = 0
+    except RuntimeError as e:
+        print(e); code = 1
     copie.unlink()
     apres = sql1("SELECT (SELECT COUNT(*) FROM dw.F_Ventes), (SELECT COUNT(*) FROM dw.F_Paiement), (SELECT COUNT(*) FROM dw.F_Livraison), (SELECT COUNT(*) FROM etl.rejets WHERE batch_id = ?)", batch)
     j = sql1("SELECT lignes_lues, lignes_chargees, lignes_rejetees, doublons_ecartes, controle_ok FROM etl.journal_lots WHERE batch_id = ?", batch)

@@ -4,9 +4,11 @@ Pour chaque fichier :
   1. lecture du JSON (illisible -> error/ + journal en ECHEC) ;
   2. extraction : aplatissement des commandes en lignes texte dans stg.lignes_brut / paiements_brut / avis_brut
      (le staging est vidé à chaque lot) ; batch_id = « S2- » + nom du fichier, donc rejouer un fichier = même lot ;
-  3. SSIS : DTExec Incremental.dtsx (validation R1-R7, rejets, dimensions, faits, traitement du cube) ;
+  3. SSIS + IA : DTExec Incremental_validation.dtsx (début du lot, validation R1-R7, rejets)
+     → python gardien_ia.py scorer (R8 : quarantaine des commandes atypiques)
+     → DTExec Incremental.dtsx (dimensions, faits, contrôle de bouclage, traitement du cube) ;
   4. temps réel : envoi en masse (bulk) des événements validés du lot dans Elasticsearch (index olist-commandes-live)
-     et des rejets dans olist-rejets-live ;
+     et des rejets dans olist-rejets-live (les mises en quarantaine R8 y figurent avec regle = « R8 ») ;
   5. fichier déplacé dans archive/ (succès) ou error/ (échec, rejouable en le reposant dans landing/orders).
 Usage : python scripts/listener.py      (traite d'abord les fichiers déjà présents, puis surveille)
 """
@@ -15,6 +17,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import shutil
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -101,6 +104,10 @@ def publier(batch_id: str) -> tuple[int, int]:
                    SUM(price), SUM(freight), COUNT(*), MIN(purchase_ts), MIN(estimated_ts), MAX(delivered_ts), MAX(maj_ts)
             FROM stg.lignes WHERE batch_id = ? GROUP BY order_id, order_status""", batch_id).fetchall()
         rejets = cn.execute("SELECT rejet_id, regle, motif, cle, horodatage FROM etl.rejets WHERE batch_id = ?", batch_id).fetchall()
+        quarantaine = []
+        if cn.execute("SELECT OBJECT_ID('etl.quarantaine')").fetchone()[0] is not None:
+            quarantaine = cn.execute("SELECT quarantaine_id, motif, order_id, horodatage, score_anomalie FROM etl.quarantaine "
+                                     "WHERE batch_id = ?", batch_id).fetchall()
     maintenant = dt.datetime.now()
     actions = []
     for (oid, statut, etat, ville, cat, vend, ca, fp, n, achat, estimee, livraison, maj) in cmds:
@@ -116,8 +123,28 @@ def publier(batch_id: str) -> tuple[int, int]:
     for (rid, regle, motif, cle, h) in rejets:
         actions.append({"_index": INDEX_REJETS, "_id": str(rid), "_source": {
             "@timestamp": iso(h), "batch_id": batch_id, "regle": regle, "motif": motif, "cle": cle}})
+    for (qid, motif, oid, h, score) in quarantaine:
+        actions.append({"_index": INDEX_REJETS, "_id": f"R8-{qid}", "_source": {
+            "@timestamp": iso(h), "batch_id": batch_id, "regle": "R8",
+            "motif": f"Quarantaine IA (score {float(score):.3f}) : {motif}", "cle": oid}})
     helpers.bulk(es, actions, refresh=True)
-    return len(cmds), len(rejets)
+    return len(cmds), len(rejets) + len(quarantaine)
+
+
+def executer_lot(batch_id: str, fichier: Path) -> str:
+    """Lot S2 déjà extrait dans stg.*_brut : validation R1-R7 (SSIS) → gardien IA R8 (Python) → chargement (SSIS).
+    Lève RuntimeError à la première étape en échec ; renvoie le résumé R8."""
+    code = executer_paquet("Incremental_validation.dtsx", batch_id=batch_id, fichier=str(fichier))
+    if code != 0:
+        raise RuntimeError(f"DTExec Incremental_validation.dtsx a renvoyé {code}")
+    r8 = subprocess.run([sys.executable, str(Path(__file__).with_name("gardien_ia.py")), "scorer", batch_id],
+                        capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r8.returncode != 0:
+        raise RuntimeError(f"gardien_ia.py (R8) a échoué : {(r8.stderr or r8.stdout)[-1500:]}")
+    code = executer_paquet("Incremental.dtsx", batch_id=batch_id)
+    if code != 0:
+        raise RuntimeError(f"DTExec Incremental.dtsx a renvoyé {code}")
+    return (r8.stdout.splitlines() or ["R8 : aucune sortie"])[0]
 
 
 def journal_echec(batch_id: str, fichier: str, message: str) -> None:
@@ -134,13 +161,11 @@ def traiter(chemin: Path) -> None:
     t0 = time.time()
     try:
         n = extraire(chemin, batch_id)
-        code = executer_paquet("Incremental.dtsx", batch_id=batch_id, fichier=str(chemin))
-        if code != 0:
-            raise RuntimeError(f"DTExec Incremental.dtsx a renvoyé {code}")
+        print("   " + executer_lot(batch_id, chemin), flush=True)
         evts, rej = publier(batch_id)
         shutil.move(str(chemin), ARCHIVE / chemin.name)
         print(f"{dt.datetime.now():%H:%M:%S} {chemin.name}: {n} lignes lues, {evts} événements -> ES, "
-              f"{rej} rejets ; {time.time() - t0:.1f} s", flush=True)
+              f"{rej} rejets et quarantaines R8 ; {time.time() - t0:.1f} s", flush=True)
     except Exception as e:  # noqa: BLE001 — le fichier part en erreur, le listener continue
         try:
             journal_echec(batch_id, str(chemin), str(e))

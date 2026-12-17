@@ -1,0 +1,142 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/17/2026 4:47:18 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MSI"
+  DTS:CreatorName="MSI\yosse"
+  DTS:Description="Lot incrémental S2 (déjà copié dans stg.*_brut par le listener) : début du lot et validation R1-R7"
+  DTS:DTSID="{905777B1-6097-4E86-A629-8CF3D7E22319}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Incremental_validation"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{5B6FB8EB-7467-4467-8CA6-BA415FD9BCBE}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Olist360DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{C575E994-B42E-4613-8293-7ACED787BB1E}"
+      DTS:ObjectName="Olist360DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQL2025;Initial Catalog=Olist360DW;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Use Encryption for Data=Optional;Trust Server Certificate=True;Application Name=SSIS-Olist360;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1780B7CD-4CFE-481A-9F97-D5101A3AE89B}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="batch_id">
+      <DTS:VariableValue
+        DTS:DataType="8">S2-TEST</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FCAA2CDE-4868-4ACC-BEB0-01C52CAD87C9}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="fichier">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Début du lot"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{9A406BE8-F8A7-4FDB-B64B-22859E3BB142}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Début du lot"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.p_debut_lot '" + @[User::batch_id] + "', 'S2_SIMULE', N'" + @[User::fichier] + "'"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C575E994-B42E-4613-8293-7ACED787BB1E}"
+          SQLTask:SqlStatementSource="EXEC etl.p_debut_lot 'S2-TEST', 'S2_SIMULE', N''" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Valider (règles R1 à R7, rejets)"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{D1932333-3CAE-466A-9044-EA6E5F7DC44F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Valider (règles R1 à R7, rejets)"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.p_valider '" + @[User::batch_id] + "'"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C575E994-B42E-4613-8293-7ACED787BB1E}"
+          SQLTask:SqlStatementSource="EXEC etl.p_valider 'S2-TEST'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{4C6EF05E-3918-4C54-BE89-12043A1456D6\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{4C6EF05E-3918-4C54-BE89-12043A1456D6}"
+      DTS:From="Package\Début du lot"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{4C6EF05E-3918-4C54-BE89-12043A1456D6}"
+      DTS:To="Package\Valider (règles R1 à R7, rejets)" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{B696E1B5-E8F9-4EF4-A6A2-A129CEC416A9}"
+      DTS:EventID="196637"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Propriété de propagation de l'événement"
+          DTS:DTSID="{F183738C-A258-4C94-85D7-3B50768524E9}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\Journaliser l'échec du lot"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:DTSID="{71ED6893-4E07-4465-B468-8C3713DE1C61}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Journaliser l'échec du lot"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">"EXEC etl.p_echec_lot '" + @[User::batch_id] + "', N'" + REPLACE(LEFT(@[System::ErrorDescription], 3500), "'", "''") + "'"</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{C575E994-B42E-4613-8293-7ACED787BB1E}"
+              SQLTask:SqlStatementSource="EXEC etl.p_echec_lot 'S2-TEST', N''" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+</DTS:Executable>
