@@ -158,9 +158,12 @@ def main():
                "layoutOptimization": 0, "resourcePackages": [], "sections": sections}
     REP.mkdir(exist_ok=True)
     (REP / "report.json").write_text(json.dumps(rapport, ensure_ascii=False, indent=1), encoding="utf-8")
-    (REP / "definition.pbir").write_text(json.dumps({"version": "4.0", "datasetReference": {"byConnection": {
-        "connectionString": "Provider=MSOLAP;Data Source=localhost\\SQL2025MD;Initial Catalog=Olist360;Cube=Olist360",
-        "pbiServiceModelId": None, "pbiModelVirtualServerName": "sobe_wowvirtualserver", "pbiModelDatabaseName": None,
+    # format PBIR 1.0 : seul format accepté par Power BI Desktop pour une connexion en direct à SSAS dans un .pbip
+    (REP / "definition.pbir").write_text(json.dumps({
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/1.0.0/schema.json",
+        "version": "1.0", "datasetReference": {"byPath": None, "byConnection": {
+        "connectionString": "Data Source=localhost\\SQL2025MD;Initial Catalog=Olist360;Cube=Olist360",
+        "pbiServiceModelId": None, "pbiModelVirtualServerName": "sobe_wowvirtualserver", "pbiModelDatabaseName": "Olist360",
         "name": "EntityDataSource", "connectionType": "analysisServicesDatabaseLive"}}}, indent=2), encoding="utf-8")
     (REP / ".platform").write_text(json.dumps({
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",

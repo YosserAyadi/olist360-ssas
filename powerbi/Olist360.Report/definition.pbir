@@ -1,11 +1,13 @@
 {
-  "version": "4.0",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/1.0.0/schema.json",
+  "version": "1.0",
   "datasetReference": {
+    "byPath": null,
     "byConnection": {
-      "connectionString": "Provider=MSOLAP;Data Source=localhost\\SQL2025MD;Initial Catalog=Olist360;Cube=Olist360",
+      "connectionString": "Data Source=localhost\\SQL2025MD;Initial Catalog=Olist360;Cube=Olist360",
       "pbiServiceModelId": null,
       "pbiModelVirtualServerName": "sobe_wowvirtualserver",
-      "pbiModelDatabaseName": null,
+      "pbiModelDatabaseName": "Olist360",
       "name": "EntityDataSource",
       "connectionType": "analysisServicesDatabaseLive"
     }

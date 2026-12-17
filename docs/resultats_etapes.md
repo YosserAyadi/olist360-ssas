@@ -23,16 +23,15 @@
 | 5 | Kibana Q8 | ✅ | Tableau de bord importé, rafraîchi 5 s, capture `figures/kibana_q8.png` |
 | 5 | Power BI Q1–Q7 | ✅ | Projet `powerbi/Olist360.pbip` (généré par `powerbi/generer_pbip.py`) : 7 pages, connexion directe au cube `localhost\SQL2025MD`, ouvert dans Power BI Desktop et exporté en `powerbi/Olist360_PowerBI.pdf` ; une capture par question insérée en partie 5 du rapport |
 | 5 | Validation | ✅ | CSV = ED = cube au centime (CA 13 494 400,74 BRL ; paiements 16 008 872,12 BRL) |
-| — | Rapport Word | ✅ | `docs/Mini_rapport_projet_BI_Olist360.docx` (17 pages) |
-
-## Reste à faire par vous
-1. Page de garde : noms des membres et de la seconde enseignante (champs `[ ]`).
-2. (Facultatif) Captures du concepteur SSIS : ouvrir `ssis/*.dtsx` dans Visual Studio.
-3. Terminer le déplacement vers D: (`D:\dev\finir-deplacement.cmd`) : `C:\dev\olist360-ssas` est encore un dossier vide, tout le contenu est dans `D:\dev\olist360-ssas`.
+| — | Rapport | ✅ | `docs/Rapport_Olist360.pdf` (LaTeX, 20 pages) |
+| R8 | Gardien qualité IA : entraînement | ✅ | Isolation Forest par famille + enveloppe apprise, explication SHAP ; erreurs injectées passant R1–R7 détectées à 100 % (prix ×100 / ÷100, paiement incohérent, délai impossible), environ 1 % de fausses alertes (`ml/`) |
+| R8 | Quarantaine dans l'ETL | ✅ | validation R1–R7 → gardien → chargement ; bouclage lues = chargées + rejetées + doublons + quarantaine vérifié ; décision et libération testées |
+| R8 | Évaluation dans le flux, ré-entraînement, MLflow | ✅ | 29/30 erreurs injectées détectées en temps réel, 0 fausse alerte sur 480 commandes ; v2 entraînée avec les décisions des analystes et promue |
+| R8 | Restitution | ✅ | tableau de bord Kibana « Qualité IA (R8) », rapport Power BI `powerbi/Olist360_Qualite.pbip` |
 
 ## Relancer
 ```
-sqlcmd -S .\SQL2025 -E -f 65001 -i sql\01_base.sql   (puis 02, 03, 04)
+sqlcmd -S .\SQL2025 -E -f 65001 -i sql\01_base.sql   (puis 02, 03, 04, 05)
 powershell -File ssis\generer_paquets.ps1 ; DTExec /F ssis\Master.dtsx
 powershell -File ssas\construire_cube.ps1 -Traiter ; powershell -File ssas\requetes_mdx.ps1
 docker compose -f elastic\docker-compose.yml up -d ; python elastic\creer_dashboard.py

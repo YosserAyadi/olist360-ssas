@@ -45,6 +45,22 @@ def chemin_modele_actif() -> Path:
 
 MODELE = chemin_modele_actif()
 
+# Définitions de référence des variables (utilisées par le notebook, ml/reentrainer.py et le gardien en production)
+FAMILLES = {   # un modèle par famille d'erreurs : les longs retards (réels) ne masquent pas les erreurs de montant
+    "montants":   ["nb_articles", "log_montant", "z_prix_max", "z_frais_max", "log_ratio_frais_prix",
+                   "log_ratio_paye_attendu", "nb_paiements", "nb_echeances_max"],
+    "logistique": ["delai_approbation_h", "delai_transport_j", "delai_total_j", "distance_km", "log_vitesse"],
+}
+VARIABLES = [v for vs in FAMILLES.values() for v in vs]
+LIBELLES = {
+    "nb_articles": "nombre d'articles", "log_montant": "montant de la commande (R$)",
+    "z_prix_max": "écart du prix à la normale de sa catégorie", "z_frais_max": "écart des frais de port à la normale de la catégorie",
+    "log_ratio_frais_prix": "frais de port / prix", "log_ratio_paye_attendu": "montant payé / montant attendu",
+    "nb_paiements": "nombre de paiements", "nb_echeances_max": "nombre d'échéances",
+    "delai_approbation_h": "délai d'approbation (h)", "delai_transport_j": "délai de transport (j)",
+    "delai_total_j": "délai total de livraison (j)",
+    "distance_km": "distance vendeur → client (km)", "log_vitesse": "vitesse de livraison (km/j)"}
+
 # sortie console sûre quand DTExec ou le listener lancent le script (encodage de la console Windows)
 for flux in (sys.stdout, sys.stderr):
     try:

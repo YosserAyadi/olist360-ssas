@@ -39,12 +39,7 @@ warnings.filterwarnings("ignore", message="pandas only supports SQLAlchemy")
 warnings.filterwarnings("ignore", category=UserWarning, module="sklearn")
 
 GRAINE, PART_QUARANTAINE, POIDS_NORMALE, RAYON_MEMOIRE = 42, 0.01, 20, 0.5
-FAMILLES = {
-    "montants":   ["nb_articles", "log_montant", "z_prix_max", "z_frais_max", "log_ratio_frais_prix",
-                   "log_ratio_paye_attendu", "nb_paiements", "nb_echeances_max"],
-    "logistique": ["delai_approbation_h", "delai_transport_j", "delai_total_j", "distance_km", "log_vitesse"],
-}
-VARIABLES = [v for vs in FAMILLES.values() for v in vs]
+FAMILLES, VARIABLES = g.FAMILLES, g.VARIABLES          # définitions uniques : scripts/gardien_ia.py
 TYPES = ["Prix ×100", "Prix ×100 (paiement ajusté)", "Prix ÷100", "Frais de port ×15",
          "Frais de port ×15 (paiement ajusté)", "Paiement incohérent", "Délai impossible"]
 
@@ -224,7 +219,7 @@ def main() -> int:
     version = prochaine_version()
     nouveau = {"version": version, "date_entrainement": dt.datetime.now().isoformat(timespec="seconds"),
                "source": "sql (dw) + décisions" if a.source == "sql" else "csv (data/export)",
-               "familles": FAMILLES, "variables": VARIABLES, "libelles": actif["libelles"], "references": ref,
+               "familles": FAMILLES, "variables": VARIABLES, "libelles": g.LIBELLES, "references": ref,
                "etats": etats, "part_quarantaine": PART_QUARANTAINE, "medianes": X_train[VARIABLES].median().to_dict(),
                "nb_commandes_entrainement": len(X_train), "parent": actif["version"],
                "decisions": {"NORMALE": len(X_norm), "ERREUR": 0 if src_erreurs is None else int(src_erreurs[0].order_id.nunique())},
