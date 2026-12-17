@@ -1,0 +1,424 @@
+{
+ "compatibilityLevel": 1567,
+ "model": {
+  "culture": "fr-FR",
+  "defaultPowerBIDataSourceVersion": "powerBI_V3",
+  "sourceQueryCulture": "fr-FR",
+  "dataAccessOptions": {
+   "legacyRedirects": true,
+   "returnErrorValuesAsNull": true
+  },
+  "tables": [
+   {
+    "name": "Lots R8",
+    "columns": [
+     {
+      "name": "Lot",
+      "dataType": "string",
+      "sourceColumn": "Lot",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Horodatage",
+      "dataType": "dateTime",
+      "sourceColumn": "Horodatage",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Commandes du lot",
+      "dataType": "int64",
+      "sourceColumn": "Commandes du lot",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Commandes jugées (lot)",
+      "dataType": "int64",
+      "sourceColumn": "Commandes jugées (lot)",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "En quarantaine (lot)",
+      "dataType": "int64",
+      "sourceColumn": "En quarantaine (lot)",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Version du modèle",
+      "dataType": "string",
+      "sourceColumn": "Version du modèle",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Seuil",
+      "dataType": "double",
+      "sourceColumn": "Seuil",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "Lots R8",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "    Source = Sql.Database(\"localhost\\SQL2025\", \"Olist360DW\"),",
+        "    T = Source{[Schema=\"etl\",Item=\"r8_lots\"]}[Data],",
+        "    S = Table.SelectColumns(T, {\"batch_id\", \"horodatage\", \"commandes\", \"commandes_jugees\", \"en_quarantaine\", \"version_modele\", \"seuil\"}),",
+        "    R = Table.RenameColumns(S, {{\"batch_id\", \"Lot\"}, {\"horodatage\", \"Horodatage\"}, {\"commandes\", \"Commandes du lot\"}, {\"commandes_jugees\", \"Commandes jugées (lot)\"}, {\"en_quarantaine\", \"En quarantaine (lot)\"}, {\"version_modele\", \"Version du modèle\"}, {\"seuil\", \"Seuil\"}})",
+        "in",
+        "    R"
+       ]
+      }
+     }
+    ],
+    "measures": [
+     {
+      "name": "Commandes jugées",
+      "expression": "SUM('Lots R8'[Commandes jugées (lot)])",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Commandes en quarantaine",
+      "expression": "SUM('Lots R8'[En quarantaine (lot)])",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Taux de quarantaine",
+      "expression": "DIVIDE([Commandes en quarantaine], [Commandes jugées])",
+      "formatString": "0.00%"
+     },
+     {
+      "name": "Lots jugés",
+      "expression": "COUNTROWS('Lots R8')",
+      "formatString": "#,0"
+     }
+    ]
+   },
+   {
+    "name": "Quarantaine",
+    "columns": [
+     {
+      "name": "Id",
+      "dataType": "int64",
+      "sourceColumn": "Id",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Horodatage",
+      "dataType": "dateTime",
+      "sourceColumn": "Horodatage",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Lot",
+      "dataType": "string",
+      "sourceColumn": "Lot",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Commande",
+      "dataType": "string",
+      "sourceColumn": "Commande",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Score",
+      "dataType": "double",
+      "sourceColumn": "Score",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Famille",
+      "dataType": "string",
+      "sourceColumn": "Famille",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Motif",
+      "dataType": "string",
+      "sourceColumn": "Motif",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Version du modèle",
+      "dataType": "string",
+      "sourceColumn": "Version du modèle",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Décision",
+      "dataType": "string",
+      "sourceColumn": "Décision",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Libérée le",
+      "dataType": "dateTime",
+      "sourceColumn": "Libérée le",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "Quarantaine",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "    Source = Sql.Database(\"localhost\\SQL2025\", \"Olist360DW\"),",
+        "    T = Source{[Schema=\"etl\",Item=\"quarantaine\"]}[Data],",
+        "    S = Table.SelectColumns(T, {\"quarantaine_id\", \"horodatage\", \"batch_id\", \"order_id\", \"score_anomalie\", \"famille\", \"motif\", \"version_modele\", \"decision\", \"libere_le\"}),",
+        "    E0 = Table.ReplaceValue(S, null, \"En attente\", Replacer.ReplaceValue, {\"decision\"}),",
+        "    R = Table.RenameColumns(E0, {{\"quarantaine_id\", \"Id\"}, {\"horodatage\", \"Horodatage\"}, {\"batch_id\", \"Lot\"}, {\"order_id\", \"Commande\"}, {\"score_anomalie\", \"Score\"}, {\"famille\", \"Famille\"}, {\"motif\", \"Motif\"}, {\"version_modele\", \"Version du modèle\"}, {\"decision\", \"Décision\"}, {\"libere_le\", \"Libérée le\"}})",
+        "in",
+        "    R"
+       ]
+      }
+     }
+    ],
+    "measures": [
+     {
+      "name": "Quarantaines",
+      "expression": "COUNTROWS('Quarantaine')",
+      "formatString": "#,0"
+     },
+     {
+      "name": "En attente de décision",
+      "expression": "CALCULATE([Quarantaines], 'Quarantaine'[Décision] = \"En attente\")",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Erreurs confirmées",
+      "expression": "CALCULATE([Quarantaines], 'Quarantaine'[Décision] = \"ERREUR\")",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Jugées normales",
+      "expression": "CALCULATE([Quarantaines], 'Quarantaine'[Décision] = \"NORMALE\")",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Part d'erreurs confirmées",
+      "expression": "DIVIDE([Erreurs confirmées], [Erreurs confirmées] + [Jugées normales])",
+      "formatString": "0.00%"
+     },
+     {
+      "name": "Score moyen",
+      "expression": "AVERAGE('Quarantaine'[Score])",
+      "formatString": "0.000"
+     }
+    ]
+   },
+   {
+    "name": "Journal",
+    "columns": [
+     {
+      "name": "Lot",
+      "dataType": "string",
+      "sourceColumn": "Lot",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Source",
+      "dataType": "string",
+      "sourceColumn": "Source",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Début",
+      "dataType": "dateTime",
+      "sourceColumn": "Début",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Statut",
+      "dataType": "string",
+      "sourceColumn": "Statut",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Lues",
+      "dataType": "int64",
+      "sourceColumn": "Lues",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Chargées",
+      "dataType": "int64",
+      "sourceColumn": "Chargées",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Rejetées",
+      "dataType": "int64",
+      "sourceColumn": "Rejetées",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Doublons",
+      "dataType": "int64",
+      "sourceColumn": "Doublons",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Quarantaine R8",
+      "dataType": "int64",
+      "sourceColumn": "Quarantaine R8",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Contrôle OK",
+      "dataType": "boolean",
+      "sourceColumn": "Contrôle OK",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "Journal",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "    Source = Sql.Database(\"localhost\\SQL2025\", \"Olist360DW\"),",
+        "    T = Source{[Schema=\"etl\",Item=\"journal_lots\"]}[Data],",
+        "    S = Table.SelectColumns(T, {\"batch_id\", \"source\", \"debut\", \"statut\", \"lignes_lues\", \"lignes_chargees\", \"lignes_rejetees\", \"doublons_ecartes\", \"lignes_quarantaine\", \"controle_ok\"}),",
+        "    E0 = Table.ReplaceValue(S, null, 0, Replacer.ReplaceValue, {\"lignes_quarantaine\"}),",
+        "    R = Table.RenameColumns(E0, {{\"batch_id\", \"Lot\"}, {\"source\", \"Source\"}, {\"debut\", \"Début\"}, {\"statut\", \"Statut\"}, {\"lignes_lues\", \"Lues\"}, {\"lignes_chargees\", \"Chargées\"}, {\"lignes_rejetees\", \"Rejetées\"}, {\"doublons_ecartes\", \"Doublons\"}, {\"lignes_quarantaine\", \"Quarantaine R8\"}, {\"controle_ok\", \"Contrôle OK\"}})",
+        "in",
+        "    R"
+       ]
+      }
+     }
+    ],
+    "measures": [
+     {
+      "name": "Lignes lues",
+      "expression": "SUM('Journal'[Lues])",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Lignes chargées",
+      "expression": "SUM('Journal'[Chargées])",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Lignes rejetées (R2-R7)",
+      "expression": "SUM('Journal'[Rejetées])",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Doublons écartés (R1)",
+      "expression": "SUM('Journal'[Doublons])",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Lignes en quarantaine (R8)",
+      "expression": "SUM('Journal'[Quarantaine R8])",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Lots",
+      "expression": "COUNTROWS('Journal')",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Lots au bouclage correct",
+      "expression": "DIVIDE(CALCULATE([Lots], 'Journal'[Contrôle OK] = TRUE()), CALCULATE([Lots], NOT ISBLANK('Journal'[Contrôle OK])))",
+      "formatString": "0.00%"
+     }
+    ]
+   },
+   {
+    "name": "Rejets",
+    "columns": [
+     {
+      "name": "Id",
+      "dataType": "int64",
+      "sourceColumn": "Id",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Lot",
+      "dataType": "string",
+      "sourceColumn": "Lot",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Source",
+      "dataType": "string",
+      "sourceColumn": "Source",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Règle",
+      "dataType": "string",
+      "sourceColumn": "Règle",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Motif",
+      "dataType": "string",
+      "sourceColumn": "Motif",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Horodatage",
+      "dataType": "dateTime",
+      "sourceColumn": "Horodatage",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "Rejets",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "    Source = Sql.Database(\"localhost\\SQL2025\", \"Olist360DW\"),",
+        "    T = Source{[Schema=\"etl\",Item=\"rejets\"]}[Data],",
+        "    S = Table.SelectColumns(T, {\"rejet_id\", \"batch_id\", \"source\", \"regle\", \"motif\", \"horodatage\"}),",
+        "    R = Table.RenameColumns(S, {{\"rejet_id\", \"Id\"}, {\"batch_id\", \"Lot\"}, {\"source\", \"Source\"}, {\"regle\", \"Règle\"}, {\"motif\", \"Motif\"}, {\"horodatage\", \"Horodatage\"}})",
+        "in",
+        "    R"
+       ]
+      }
+     }
+    ],
+    "measures": [
+     {
+      "name": "Lignes rejetées",
+      "expression": "COUNTROWS('Rejets')",
+      "formatString": "#,0"
+     }
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "name": "Quarantaine_Lot",
+    "fromTable": "Quarantaine",
+    "fromColumn": "Lot",
+    "toTable": "Lots R8",
+    "toColumn": "Lot",
+    "crossFilteringBehavior": "oneDirection"
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PBI_QueryOrder",
+    "value": "[\"Lots R8\", \"Quarantaine\", \"Journal\", \"Rejets\"]"
+   },
+   {
+    "name": "__PBI_TimeIntelligenceEnabled",
+    "value": "0"
+   }
+  ]
+ }
+}

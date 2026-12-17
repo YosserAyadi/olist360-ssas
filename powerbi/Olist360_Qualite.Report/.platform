@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Olist360_Qualite"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9c4d6e2a-1f3b-4a7c-8e5d-0b2f6a9c1d43"
+  }
+}

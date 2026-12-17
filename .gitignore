@@ -11,3 +11,4 @@ powerbi/*.Report/.pbi/
 ml/mlflow.db
 ml/mlartifacts/
 data/verite_r8.csv
+powerbi/*.SemanticModel/.pbi/

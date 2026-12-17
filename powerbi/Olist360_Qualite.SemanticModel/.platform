@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Olist360_Qualite"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2b7e4c1d-8a3f-4e62-9d15-7c0a6b5e3f21"
+  }
+}

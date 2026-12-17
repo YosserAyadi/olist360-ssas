@@ -1,0 +1,184 @@
+{
+ "config": "{\"version\": \"5.43\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU10\", \"version\": \"5.61\", \"type\": 2}}, \"activeSectionIndex\": 0}",
+ "layoutOptimization": 0,
+ "resourcePackages": [],
+ "sections": [
+  {
+   "name": "Section1",
+   "displayName": "Qualité IA (R8)",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "ordinal": 0,
+   "config": "{}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 20,
+     "y": 10,
+     "z": 0,
+     "width": 1240,
+     "height": 50,
+     "config": "{\"name\": \"b1c6c757ec244371a655\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 0, \"width\": 1240, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Gardien qualité IA (R8) — commandes jugées, quarantaine et décisions des analystes\", \"textStyle\": {\"fontSize\": \"16pt\", \"fontWeight\": \"bold\", \"color\": \"#1F4E9A\"}}]}]}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 70,
+     "z": 0,
+     "width": 300,
+     "height": 110,
+     "config": "{\"name\": \"e1049065362844948fbf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 70, \"z\": 0, \"width\": 300, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Lots R8.Commandes jugées\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Lots R8\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Commandes jugées\"}, \"Name\": \"Lots R8.Commandes jugées\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Commandes jugées'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 330,
+     "y": 70,
+     "z": 0,
+     "width": 300,
+     "height": 110,
+     "config": "{\"name\": \"2e7f314ceb4b41ccbc90\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 330, \"y\": 70, \"z\": 0, \"width\": 300, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Lots R8.Taux de quarantaine\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Lots R8\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Taux de quarantaine\"}, \"Name\": \"Lots R8.Taux de quarantaine\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Taux de quarantaine'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 640,
+     "y": 70,
+     "z": 0,
+     "width": 300,
+     "height": 110,
+     "config": "{\"name\": \"1e0e952964b54ef2808b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 70, \"z\": 0, \"width\": 300, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Quarantaine.En attente de décision\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Quarantaine\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"En attente de décision\"}, \"Name\": \"Quarantaine.En attente de décision\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'En attente de décision'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 950,
+     "y": 70,
+     "z": 0,
+     "width": 310,
+     "height": 110,
+     "config": "{\"name\": \"24a1b8f424d943a8b426\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 950, \"y\": 70, \"z\": 0, \"width\": 310, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Quarantaine.Part d'erreurs confirmées\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Quarantaine\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Part d'erreurs confirmées\"}, \"Name\": \"Quarantaine.Part d'erreurs confirmées\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Part d'erreurs confirmées'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 190,
+     "z": 0,
+     "width": 410,
+     "height": 250,
+     "config": "{\"name\": \"ee2b961e4a5f45e7b47a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 190, \"z\": 0, \"width\": 410, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Quarantaine.Famille\"}], \"Y\": [{\"queryRef\": \"Quarantaine.Quarantaines\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Quarantaine\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Famille\"}, \"Name\": \"Quarantaine.Famille\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Quarantaines\"}, \"Name\": \"Quarantaine.Quarantaines\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Quarantaines\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Quarantaines par famille'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 440,
+     "y": 190,
+     "z": 0,
+     "width": 400,
+     "height": 250,
+     "config": "{\"name\": \"1d4cfaa2846946869c0a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 440, \"y\": 190, \"z\": 0, \"width\": 400, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Quarantaine.Décision\"}], \"Y\": [{\"queryRef\": \"Quarantaine.Quarantaines\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Quarantaine\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Décision\"}, \"Name\": \"Quarantaine.Décision\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Quarantaines\"}, \"Name\": \"Quarantaine.Quarantaines\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Décisions des analystes'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 850,
+     "y": 190,
+     "z": 0,
+     "width": 410,
+     "height": 250,
+     "config": "{\"name\": \"623fa377c5394cec81ee\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 850, \"y\": 190, \"z\": 0, \"width\": 410, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Lots R8.Version du modèle\"}], \"Y\": [{\"queryRef\": \"Lots R8.Taux de quarantaine\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Lots R8\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Version du modèle\"}, \"Name\": \"Lots R8.Version du modèle\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Taux de quarantaine\"}, \"Name\": \"Lots R8.Taux de quarantaine\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Taux de quarantaine par version'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 450,
+     "z": 0,
+     "width": 1240,
+     "height": 260,
+     "config": "{\"name\": \"75dd15a6ab5c45c39570\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 450, \"z\": 0, \"width\": 1240, \"height\": 260}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"Quarantaine.Horodatage\"}, {\"queryRef\": \"Quarantaine.Commande\"}, {\"queryRef\": \"Quarantaine.Famille\"}, {\"queryRef\": \"Quarantaine.Score\"}, {\"queryRef\": \"Quarantaine.Décision\"}, {\"queryRef\": \"Quarantaine.Version du modèle\"}, {\"queryRef\": \"Quarantaine.Motif\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Quarantaine\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Horodatage\"}, \"Name\": \"Quarantaine.Horodatage\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Commande\"}, \"Name\": \"Quarantaine.Commande\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Famille\"}, \"Name\": \"Quarantaine.Famille\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Score\"}, \"Name\": \"Quarantaine.Score\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Décision\"}, \"Name\": \"Quarantaine.Décision\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Version du modèle\"}, \"Name\": \"Quarantaine.Version du modèle\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Motif\"}, \"Name\": \"Quarantaine.Motif\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Horodatage\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Commandes en quarantaine et explication'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+     "filters": "[]"
+    }
+   ]
+  },
+  {
+   "name": "Section2",
+   "displayName": "Contrôles ETL (R1-R8)",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "ordinal": 1,
+   "config": "{}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 20,
+     "y": 10,
+     "z": 0,
+     "width": 1240,
+     "height": 50,
+     "config": "{\"name\": \"029bd23a942e499b8224\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 0, \"width\": 1240, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Contrôles de l'ETL — rejets R1 à R7, quarantaine R8 et contrôle de bouclage\", \"textStyle\": {\"fontSize\": \"16pt\", \"fontWeight\": \"bold\", \"color\": \"#1F4E9A\"}}]}]}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 70,
+     "z": 0,
+     "width": 240,
+     "height": 110,
+     "config": "{\"name\": \"f00055d723aa4ac09894\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 70, \"z\": 0, \"width\": 240, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Journal.Lignes lues\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Journal\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Lignes lues\"}, \"Name\": \"Journal.Lignes lues\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Lignes lues'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 270,
+     "y": 70,
+     "z": 0,
+     "width": 240,
+     "height": 110,
+     "config": "{\"name\": \"df2f38b273ca4bf0975f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 70, \"z\": 0, \"width\": 240, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Journal.Lignes chargées\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Journal\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Lignes chargées\"}, \"Name\": \"Journal.Lignes chargées\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Lignes chargées'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 520,
+     "y": 70,
+     "z": 0,
+     "width": 240,
+     "height": 110,
+     "config": "{\"name\": \"20fdd961ed9c467eba3a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 70, \"z\": 0, \"width\": 240, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Journal.Lignes rejetées (R2-R7)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Journal\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Lignes rejetées (R2-R7)\"}, \"Name\": \"Journal.Lignes rejetées (R2-R7)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Rejetées (R2-R7)'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 770,
+     "y": 70,
+     "z": 0,
+     "width": 240,
+     "height": 110,
+     "config": "{\"name\": \"11ecb1c72d33468398ab\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 770, \"y\": 70, \"z\": 0, \"width\": 240, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Journal.Lignes en quarantaine (R8)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Journal\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Lignes en quarantaine (R8)\"}, \"Name\": \"Journal.Lignes en quarantaine (R8)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'En quarantaine (R8)'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 1020,
+     "y": 70,
+     "z": 0,
+     "width": 240,
+     "height": 110,
+     "config": "{\"name\": \"3e4d2a6e90e64f0d82e6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 70, \"z\": 0, \"width\": 240, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Journal.Lots au bouclage correct\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Journal\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Lots au bouclage correct\"}, \"Name\": \"Journal.Lots au bouclage correct\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Lots au bouclage correct'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 190,
+     "z": 0,
+     "width": 500,
+     "height": 520,
+     "config": "{\"name\": \"dbbca86d48f04c1b88b8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 190, \"z\": 0, \"width\": 500, \"height\": 520}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Rejets.Règle\"}], \"Y\": [{\"queryRef\": \"Rejets.Lignes rejetées\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Rejets\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Règle\"}, \"Name\": \"Rejets.Règle\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Lignes rejetées\"}, \"Name\": \"Rejets.Lignes rejetées\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Lignes rejetées\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Lignes rejetées par règle'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 530,
+     "y": 190,
+     "z": 0,
+     "width": 730,
+     "height": 520,
+     "config": "{\"name\": \"afb2bf08fb184afe9187\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 530, \"y\": 190, \"z\": 0, \"width\": 730, \"height\": 520}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"Journal.Début\"}, {\"queryRef\": \"Journal.Lot\"}, {\"queryRef\": \"Journal.Statut\"}, {\"queryRef\": \"Journal.Lues\"}, {\"queryRef\": \"Journal.Chargées\"}, {\"queryRef\": \"Journal.Rejetées\"}, {\"queryRef\": \"Journal.Doublons\"}, {\"queryRef\": \"Journal.Quarantaine R8\"}, {\"queryRef\": \"Journal.Contrôle OK\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Journal\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Début\"}, \"Name\": \"Journal.Début\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Lot\"}, \"Name\": \"Journal.Lot\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Statut\"}, \"Name\": \"Journal.Statut\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Lues\"}, \"Name\": \"Journal.Lues\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Chargées\"}, \"Name\": \"Journal.Chargées\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Rejetées\"}, \"Name\": \"Journal.Rejetées\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Doublons\"}, \"Name\": \"Journal.Doublons\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Quarantaine R8\"}, \"Name\": \"Journal.Quarantaine R8\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Contrôle OK\"}, \"Name\": \"Journal.Contrôle OK\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Début\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Journal des lots : lues = chargées + rejetées + doublons + quarantaine'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+     "filters": "[]"
+    }
+   ]
+  }
+ ]
+}

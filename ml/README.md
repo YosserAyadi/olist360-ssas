@@ -69,6 +69,15 @@ python ml\reentrainer.py
 mlflow ui --backend-store-uri sqlite:///ml/mlflow.db                       → http://127.0.0.1:5000
 ```
 
-## Prochaine étape
+## Étape 4 : restitution de la qualité des données
 
-4. Tableau de bord Kibana « Qualité IA » et page Power BI « Qualité des données » (à partir de `etl.r8_lots` et `etl.quarantaine`).
+| Élément | Rôle |
+|---|---|
+| `scripts/qualite_es.py` | publie la quarantaine (score, famille, motif, décision) et les statistiques par lot dans `olist-r8-quarantaines` et `olist-r8-lots` ; appelé par le listener après chaque lot et par `gardien_ia.py` après une décision |
+| `elastic/creer_dashboard_qualite.py` | resynchronise tout depuis SQL Server et crée le tableau de bord Kibana **« Olist 360 — Qualité IA (R8) »** |
+| `powerbi/generer_pbip_qualite.py` | rapport Power BI **Olist360_Qualite.pbip** en mode import (etl.r8_lots, etl.quarantaine, etl.journal_lots, etl.rejets) : pages « Qualité IA (R8) » et « Contrôles ETL (R1-R8) » |
+
+```
+python elastic\creer_dashboard_qualite.py      → http://localhost:5601/app/dashboards#/view/dash-olist-r8
+python powerbi\generer_pbip_qualite.py          → ouvrir powerbi\Olist360_Qualite.pbip, puis Actualiser
+```

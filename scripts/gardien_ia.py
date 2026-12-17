@@ -304,6 +304,8 @@ def cmd_decider(order_id: str, decision: str) -> int:
     with connexion() as cn:
         cn.execute("EXEC etl.p_decider_quarantaine ?, ?", order_id, decision.upper())
     print(f"{order_id} : décision {decision.upper()} enregistrée.")
+    import qualite_es
+    qualite_es.publier_sans_erreur(order_id=order_id)
     if decision.upper() == "NORMALE":
         print("Pour la recharger dans l'entrepôt : python scripts/gardien_ia.py liberer")
     return 0
@@ -329,6 +331,8 @@ def cmd_liberer() -> int:
             cn.execute("EXEC etl.p_echec_lot ?, ?", batch_id, str(e)[:3900])
             raise
     print(f"{batch_id} : {n} commandes libérées ({lignes} lignes) et chargées dans l'entrepôt.")
+    import qualite_es
+    qualite_es.publier_sans_erreur()
     print("Le cube les verra au prochain traitement (prochain lot du listener, ou ssas\\construire_cube.ps1 -Traiter).")
     return 0
 

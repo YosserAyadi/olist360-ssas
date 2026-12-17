@@ -9,6 +9,7 @@ Pour chaque fichier :
      → DTExec Incremental.dtsx (dimensions, faits, contrôle de bouclage, traitement du cube) ;
   4. temps réel : envoi en masse (bulk) des événements validés du lot dans Elasticsearch (index olist-commandes-live)
      et des rejets dans olist-rejets-live (les mises en quarantaine R8 y figurent avec regle = « R8 ») ;
+     détail R8 (score, famille, version du modèle, statistiques du lot) dans olist-r8-quarantaines / olist-r8-lots ;
   5. fichier déplacé dans archive/ (succès) ou error/ (échec, rejouable en le reposant dans landing/orders).
 Usage : python scripts/listener.py      (traite d'abord les fichiers déjà présents, puis surveille)
 """
@@ -27,6 +28,7 @@ from watchdog.events import FileSystemEventHandler
 from watchdog.observers import Observer
 
 from commun import ARCHIVE, ERREUR, ES_URL, LANDING, connexion, executer_paquet
+import qualite_es
 
 INDEX, INDEX_REJETS = "olist-commandes-live", "olist-rejets-live"
 es = Elasticsearch(ES_URL, request_timeout=30)
@@ -128,6 +130,8 @@ def publier(batch_id: str) -> tuple[int, int]:
             "@timestamp": iso(h), "batch_id": batch_id, "regle": "R8",
             "motif": f"Quarantaine IA (score {float(score):.3f}) : {motif}", "cle": oid}})
     helpers.bulk(es, actions, refresh=True)
+    with connexion() as cn:                 # tableau de bord « Qualité IA » : quarantaines et statistiques du lot
+        qualite_es.publier(es, cn, batch_id=batch_id)
     return len(cmds), len(rejets) + len(quarantaine)
 
 
