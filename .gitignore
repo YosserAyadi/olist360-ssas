@@ -8,3 +8,6 @@ docs/*.log
 databricks/.databricks/
 powerbi/*.Report/.pbi/
 .ipynb_checkpoints/
+ml/mlflow.db
+ml/mlartifacts/
+data/verite_r8.csv

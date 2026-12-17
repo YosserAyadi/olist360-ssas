@@ -35,6 +35,17 @@ IF OBJECT_ID('etl.quarantaine_avis') IS NULL
     SELECT TOP 0 CAST(NULL AS bigint) AS quarantaine_id, * INTO etl.quarantaine_avis FROM stg.avis;
 IF COL_LENGTH('etl.journal_lots', 'lignes_quarantaine') IS NULL
     ALTER TABLE etl.journal_lots ADD lignes_quarantaine int NULL;
+/* suivi du gardien par lot (écrit par gardien_ia.py scorer) : volume jugé, quarantaine, version du modèle */
+IF OBJECT_ID('etl.r8_lots') IS NULL
+CREATE TABLE etl.r8_lots (
+    batch_id         varchar(40)  NOT NULL PRIMARY KEY,
+    horodatage       datetime2(0) NOT NULL DEFAULT SYSDATETIME(),
+    commandes        int          NOT NULL,
+    commandes_jugees int          NOT NULL,
+    en_quarantaine   int          NOT NULL,
+    version_modele   varchar(20)  NOT NULL,
+    seuil            decimal(8,4) NOT NULL
+);
 GO
 
 /* Rejouabilité : relancer un lot efface sa quarantaine encore sans décision */

@@ -27,7 +27,7 @@ stg.lignes_brut ─► etl.p_valider (R1–R7) ─► gardien_ia.py scorer (R8) 
 |---|---|
 | `sql/05_quarantaine.sql` | tables `etl.quarantaine`, `etl.quarantaine_lignes / _paiements / _avis` ; procédures `p_preparer_quarantaine`, `p_mettre_en_quarantaine`, `p_decider_quarantaine`, `p_liberer_quarantaine` |
 | `sql/03_procedures.sql` | `p_fin_lot` : lues = chargées + rejetées + doublons + **quarantaine** |
-| `scripts/gardien_ia.py` | `scorer <batch_id>` · `liste [--toutes]` · `decider <order_id> NORMALE\|ERREUR` · `liberer` |
+| `scripts/gardien_ia.py` | `scorer <batch_id>` · `liste [--toutes]` · `decider <order_id> NORMALE\|ERREUR` · `liberer` (modèle actif : `modeles/actif.txt`) |
 | `ssis/generer_paquets.ps1` | le lot S2 est scindé : `Incremental_validation.dtsx` (début, R1–R7) puis `Incremental.dtsx` (dimensions, faits, bouclage, cube) |
 | `scripts/listener.py` | enchaîne validation → `gardien_ia.py scorer` → chargement ; envoie les quarantaines dans Kibana (`olist-rejets-live`, `regle = R8`) |
 
@@ -44,7 +44,31 @@ python scripts\gardien_ia.py decider <order_id> NORMALE
 python scripts\gardien_ia.py liberer
 ```
 
-## Prochaines étapes
+## Étape 3 : évaluation dans le flux, ré-entraînement avec les décisions, MLflow
 
-3. Injection d'erreurs « R8 » dans `simulateur.py` (vérité terrain dans le flux), suivi des versions avec MLflow, ré-entraînement à partir des décisions.
-4. Tableau de bord Kibana « Qualité IA » et page Power BI « Qualité des données ».
+| Élément | Rôle |
+|---|---|
+| `scripts/simulateur.py --taux-r8 0.05` | injecte des erreurs qui passent R1–R7 (prix ×100 ou ÷100, frais de port ×15, paiement ×3, livraison le jour même à plus de 1 000 km) ; vérité terrain dans `data/verite_r8.csv` |
+| `etl.r8_lots` (sql/05) | par lot : commandes jugées, mises en quarantaine, version du modèle |
+| `ml/evaluer_flux.py` | détection par type d'erreur et fausses alertes **dans le flux temps réel** → `sorties/evaluation_flux.csv` |
+| `ml/reentrainer.py` | nouvelle version entraînée sur l'entrepôt **et les décisions des analystes**, comparée au modèle actif sur les mêmes erreurs, promue si elle fait au moins aussi bien (`modeles/actif.txt`) |
+| `ml/suivi_mlflow.py` | chaque version et chaque évaluation dans MLflow (`ml/mlflow.db`, expérience `olist360-r8`) |
+
+**Ce que le ré-entraînement fait des décisions :**
+- **NORMALE** : la commande rejoint l'apprentissage (répliquée 20 fois) et élargit l'enveloppe ; surtout, la **mémoire des décisions** fait qu'une commande très proche (écart moyen ≤ 0,5 MAD sur l'ensemble de ses variables) n'est plus mise en quarantaine ;
+- **ERREUR** : exclue de l'apprentissage ; une commande très proche est mise en quarantaine même sous le seuil (motif « [mémoire] … jugée ERREUR par un analyste »).
+
+**Critères de promotion** : fausses alertes ≤ max(1,5 %, actif + 0,2 pt) et détection moyenne ≥ actif − 2 pts (`--forcer`, `--sans-promotion`).
+
+```
+pip install mlflow
+python scripts\simulateur.py --taux-r8 0.05 --fichiers 40 --cadence 15     (listener lancé)
+python ml\evaluer_flux.py
+python scripts\gardien_ia.py decider <order_id> NORMALE|ERREUR            (quelques décisions)
+python ml\reentrainer.py
+mlflow ui --backend-store-uri sqlite:///ml/mlflow.db                       → http://127.0.0.1:5000
+```
+
+## Prochaine étape
+
+4. Tableau de bord Kibana « Qualité IA » et page Power BI « Qualité des données » (à partir de `etl.r8_lots` et `etl.quarantaine`).

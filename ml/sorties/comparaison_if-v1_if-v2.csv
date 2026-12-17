@@ -1,0 +1,12 @@
+﻿Erreur injectée;if-v1;if-v2
+Prix ×100;100%;100%
+Prix ×100 (paiement ajusté);81%;92%
+Prix ÷100;100%;100%
+Frais de port ×15;99%;99%
+Frais de port ×15 (paiement ajusté);30%;33%
+Paiement incohérent;100%;100%
+Délai impossible;100%;100%
+Fausses alertes;1.0%;1.0%
+Détection moyenne;87.2%;89.2%
+Décisions NORMALE encore signalées;100.0%;0.0%
+Erreurs confirmées détectées;100.0%;100.0%

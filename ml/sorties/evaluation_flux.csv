@@ -1,0 +1,7 @@
+﻿type_erreur;injectees;detectees;rejetees_R1_R7;taux_detection
+Prix ×100;5;5;0;1.0
+Prix ×100 (paiement ajusté);5;4;0;0.8
+Prix ÷100;7;7;0;1.0
+Frais de port ×15;5;5;0;1.0
+Paiement incohérent;6;6;0;1.0
+Délai impossible;2;2;0;1.0

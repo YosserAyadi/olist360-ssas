@@ -8,12 +8,18 @@ Olist tirés au hasard (prix et frais de port réalistes). Deux types d'événem
                        statut delivered, achat 3 à 25 jours plus tôt) -> peut être en retard.
 Anomalies injectées volontairement (--taux-anomalies, défaut 5 %) pour tester les règles de rejet :
   doublon exact (R1), prix négatif (R6), livraison avant l'achat (R7), État inconnu « XX » (R4), date illisible (R5).
+Erreurs « R8 » injectées (--taux-r8, défaut 0 = aucune) pour évaluer le gardien qualité IA dans le flux : elles passent
+toutes les règles R1-R7 (prix ×100 ou ÷100, frais de port ×15, paiement ×3, livraison le jour même à plus de 1 000 km).
+Chaque erreur R8 est journalisée dans data/verite_r8.csv (vérité terrain lue par ml/evaluer_flux.py).
 
 Usage : python scripts/simulateur.py [--cadence 20] [--min 5] [--max 20] [--fichiers 0 (=infini)] [--graine 42]
+                                     [--taux-anomalies 0.05] [--taux-r8 0.05]
 """
 from __future__ import annotations
 
 import argparse
+import copy
+import csv
 import datetime as dt
 import json
 import random
@@ -24,6 +30,10 @@ import uuid
 from commun import DATA, LANDING
 
 RAW = DATA / "raw"
+VERITE_R8 = DATA / "verite_r8.csv"
+TYPES_R8 = ["prix_x100", "prix_x100_paiement_ajuste", "prix_div100", "frais_x15", "paiement_x3", "delai_impossible"]
+SUD_SUDESTE = {"SP", "RJ", "MG", "ES", "PR", "SC", "RS"}
+NORD_NORDESTE = {"AM", "RR", "AC", "RO", "AP", "PA", "TO", "MA", "PI", "CE", "RN", "PB", "PE", "AL", "SE", "BA"}
 TYPES_PAIEMENT = ["credit_card", "boleto", "voucher", "debit_card"]
 POIDS_PAIEMENT = [74, 19, 5, 2]          # proportions observées dans order_payments (profilage)
 
@@ -115,6 +125,46 @@ def anomalie(cmd, lot):
     return code
 
 
+def erreur_r8(cmd, clients):
+    """Copie de la commande avec une erreur qui passe R1-R7 ; renvoie (copie, type) ou (None, None)."""
+    d = copy.deepcopy(cmd)
+    possibles = TYPES_R8 if d["order_status"] == "delivered" else TYPES_R8[:-1]
+    t = random.choice(possibles)
+    art = d["items"][0]
+    if t.startswith("prix_x100"):
+        art["price"] = round(art["price"] * 100, 2)
+        if t == "prix_x100_paiement_ajuste":      # l'erreur est recopiée dans le paiement : seul le modèle peut la voir
+            d["payments"][0]["payment_value"] = round(sum(a["price"] + a["freight"] for a in d["items"]), 2)
+    elif t == "prix_div100":
+        art["price"] = max(round(art["price"] / 100, 2), 0.01)
+    elif t == "frais_x15":
+        art["freight"] = round(max(art["freight"], 5.0) * 15, 2)
+    elif t == "paiement_x3":
+        d["payments"][0]["payment_value"] = round(d["payments"][0]["payment_value"] * 3, 2)
+    else:                                          # livrée le jour même, client à l'autre bout du Brésil
+        loin = NORD_NORDESTE if art.get("seller_state") in SUD_SUDESTE else SUD_SUDESTE - {"SP", "RJ", "MG", "ES"}
+        candidats = [c for c in clients if c["customer_state"] in loin]
+        if not candidats:
+            return None, None
+        c = random.choice(candidats)
+        d["customer"] = {"customer_unique_id": c["customer_unique_id"], "zip": c["customer_zip_code_prefix"],
+                         "city": c["customer_city"], "state": c["customer_state"]}
+        livraison = dt.datetime.fromisoformat(d["delivered_ts"])
+        achat = livraison - dt.timedelta(hours=3)
+        d.update(purchase_ts=iso(achat), approved_ts=iso(achat + dt.timedelta(minutes=20)),
+                 carrier_ts=iso(achat + dt.timedelta(hours=1)), estimated_ts=iso(achat + dt.timedelta(days=10)))
+    return d, t
+
+
+def journaliser_r8(lignes) -> None:
+    nouveau = not VERITE_R8.exists()
+    with VERITE_R8.open("a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, delimiter=";")
+        if nouveau:
+            w.writerow(["horodatage", "fichier", "order_id", "type_erreur", "statut"])
+        w.writerows(lignes)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cadence", type=float, default=20)
@@ -122,6 +172,7 @@ def main() -> None:
     ap.add_argument("--max", type=int, default=20)
     ap.add_argument("--fichiers", type=int, default=0)
     ap.add_argument("--taux-anomalies", type=float, default=0.05)
+    ap.add_argument("--taux-r8", type=float, default=0.0, help="part des commandes recevant une erreur R8 (ex. 0.05)")
     ap.add_argument("--graine", type=int, default=None)
     a = ap.parse_args()
     if a.graine is not None:
@@ -131,7 +182,8 @@ def main() -> None:
     en_cours, n = [], 0
     while a.fichiers == 0 or n < a.fichiers:
         maintenant = dt.datetime.now().replace(microsecond=0)
-        lot, anomalies = [], []
+        lot, anomalies, verite = [], [], []
+        nom = f"commandes_{maintenant:%Y%m%d_%H%M%S}_{n:05d}.json"
         livrables = len(en_cours)            # seules les commandes des fichiers précédents peuvent être livrées
         for _ in range(random.randint(a.min, a.max)):
             if livrables and random.random() < 0.4:
@@ -142,11 +194,18 @@ def main() -> None:
                 en_cours.append(cmd)
             if random.random() < a.taux_anomalies:
                 anomalies.append(anomalie(cmd, lot))
+            elif random.random() < a.taux_r8:      # erreur R8 sur une copie : la commande « en cours » reste saine
+                faux, t = erreur_r8(cmd, clients)
+                if faux is not None:
+                    cmd = faux
+                    anomalies.append("R8:" + t)
+                    verite.append([iso(maintenant), nom, cmd["order_id"], t, cmd["order_status"]])
             lot.append(cmd)
-        nom = f"commandes_{maintenant:%Y%m%d_%H%M%S}_{n:05d}.json"
         tmp = LANDING / (nom + ".part")                         # écriture atomique : le listener ignore .part
         tmp.write_text(json.dumps({"genere_le": iso(maintenant), "commandes": lot}, ensure_ascii=False), encoding="utf-8")
         tmp.rename(LANDING / nom)
+        if verite:
+            journaliser_r8(verite)
         n += 1
         print(f"{nom} : {len(lot)} événements, anomalies injectées {anomalies or '-'}", flush=True)
         if a.fichiers == 0 or n < a.fichiers:
