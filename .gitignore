@@ -7,3 +7,4 @@ __pycache__/
 docs/*.log
 databricks/.databricks/
 powerbi/*.Report/.pbi/
+.ipynb_checkpoints/

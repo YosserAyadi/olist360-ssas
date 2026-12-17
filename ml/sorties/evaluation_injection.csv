@@ -1,0 +1,8 @@
+﻿Erreur injectée;Commandes;Détectée par R1–R7;R8 : Isolation Forest seul;R8 : IF + enveloppe
+Prix ×100;500;0 %;98%;100%
+Prix ×100 (paiement ajusté);500;0 %;75%;75%
+Prix ÷100;500;0 %;100%;100%
+Frais de port ×15;500;0 %;85%;99%
+Frais de port ×15 (paiement ajusté);500;0 %;24%;29%
+Paiement incohérent;500;0 %;9%;100%
+Délai impossible;500;0 %;6%;100%
